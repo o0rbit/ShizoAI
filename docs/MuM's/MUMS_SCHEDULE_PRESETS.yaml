@@ -1,0 +1,300 @@
+# MuM's Schedule Presets
+# Multiple-unified-Master'Swarm / Megalodon planning artifact
+
+# Cron-based schedule presets for the HermesExternalOrchestrator (M-12).
+# These are the default schedules created automatically by mums_initiation_kickoff.
+# Operators can override per-persona via MUMS_OPERATOR_PERSONAS.yaml.
+
+schema_version: 0.1.0
+artifact: MUMS_SCHEDULE_PRESETS
+status: concept
+created_for: shizoai-react/assets/megalodon
+default_timezone: "Europe/Berlin"
+
+# ============================================================================
+# CORE RHYTHM SCHEDULES
+# These run regardless of operator persona, but cadence may be overridden.
+# ============================================================================
+core_schedules:
+
+  # --------------------------------------------------------------------------
+  # Daily morning digest — 08:30 Europe/Berlin, weekdays
+  # --------------------------------------------------------------------------
+  mums_daily_digest:
+    cron: "30 8 * * 1-5"
+    tz: "Europe/Berlin"
+    target_skill: "mums-daily-digest"
+    args:
+      scope: "swarm"
+      since: "now-24h"
+      format: "matrix"
+    enabled: true
+    risk_mode: "paper-only"
+    description: "Morning brief for the operator."
+    scheduleable: true
+    owner_crew: "MUMS-C-M-11 CockpitComms"
+    owner_agent: "MUMS-A-M-11-08 DailyBriefingAuthor"
+
+  # --------------------------------------------------------------------------
+  # Weekly strategy review — 10:00 Europe/Berlin, Saturday
+  # --------------------------------------------------------------------------
+  mums_weekly_strategy:
+    cron: "0 10 * * 6"
+    tz: "Europe/Berlin"
+    target_skill: "mums-weekly-strategy"
+    args:
+      scope: "swarm"
+      week: "current"
+      format: "matrix"
+      include_strategies: true
+      include_promotions: true
+    enabled: true
+    risk_mode: "paper-only"
+    description: "Weekly strategy review with promotion/demotion candidates."
+    scheduleable: true
+    owner_crew: "MUMS-C-M-11 CockpitComms"
+    owner_agent: "MUMS-A-M-11-09 WeeklyStrategyDigestAuthor"
+
+  # --------------------------------------------------------------------------
+  # Monthly postmortem — 10:00 Europe/Berlin, first Sunday of month
+  # --------------------------------------------------------------------------
+  mums_monthly_postmortem:
+    cron: "0 10 * * SUN#1"
+    tz: "Europe/Berlin"
+    target_skill: "mums-monthly-postmortem"
+    args:
+      month: "current"
+      format: "matrix"
+    enabled: true
+    risk_mode: "paper-only"
+    description: "Monthly deep postmortem + audit-chain integrity check."
+    scheduleable: true
+    owner_crew: "MUMS-C-M-11 CockpitComms"
+    owner_agent: "MUMS-A-M-11-10 CrisisBriefingAuthor"
+
+  # --------------------------------------------------------------------------
+  # Rhythm summary — every 6 hours
+  # --------------------------------------------------------------------------
+  mums_rhythm_summary:
+    cron: "0 */6 * * *"
+    tz: "Europe/Berlin"
+    target_skill: "mums-rhythm-summary"
+    args:
+      since: "now-6h"
+    enabled: true
+    risk_mode: "locked"
+    description: "Lightweight rhythm heartbeat."
+    scheduleable: true
+    owner_crew: "MUMS-C-M-11 CockpitComms"
+    owner_agent: "MUMS-A-M-11-08 DailyBriefingAuthor"
+
+# ============================================================================
+# MARKET-HOURS SCHEDULES
+# Only fire during configured market hours.
+# ============================================================================
+market_hours_schedules:
+
+  # --------------------------------------------------------------------------
+  # Market-open status — 09:00 weekdays
+  # --------------------------------------------------------------------------
+  mums_market_open_status:
+    cron: "0 9 * * 1-5"
+    tz: "Europe/Berlin"
+    target_skill: "mums-status"
+    args:
+      scope: "swarm"
+      format: "matrix"
+    enabled: true
+    risk_mode: "paper-only"
+    market_hours_only: true
+    exchanges: ["binance", "kraken", "bybit", "alpaca", "ibkr"]
+    description: "Pre-market status snapshot."
+    scheduleable: true
+    owner_crew: "MUMS-C-M-11 CockpitComms"
+    owner_agent: "MUMS-A-M-11-01 HeartbeatOperator"
+
+  # --------------------------------------------------------------------------
+  # Market-close P&L — 17:30 weekdays
+  # --------------------------------------------------------------------------
+  mums_market_close_pnl:
+    cron: "30 17 * * 1-5"
+    tz: "Europe/Berlin"
+    target_skill: "mums-daily-digest"
+    args:
+      scope: "swarm"
+      since: "now-8h"
+      format: "matrix"
+      include_pnl: true
+    enabled: true
+    risk_mode: "paper-only"
+    market_hours_only: true
+    description: "End-of-day P&L snapshot."
+    scheduleable: true
+    owner_crew: "MUMS-C-M-11 CockpitComms"
+    owner_agent: "MUMS-A-M-11-08 DailyBriefingAuthor"
+
+  # --------------------------------------------------------------------------
+  # Intraday execution health — every 30 min during market hours
+  # --------------------------------------------------------------------------
+  mums_intraday_execution_health:
+    cron: "*/30 9-17 * * 1-5"
+    tz: "Europe/Berlin"
+    target_skill: "mums-execution-health"
+    args:
+      venue: "all"
+      since: "now-30m"
+    enabled: true
+    risk_mode: "paper-only"
+    market_hours_only: true
+    description: "Per-venue broker/bot liveness."
+    scheduleable: true
+    owner_crew: "MUMS-C-M-06 ExecutionDesk"
+    owner_agent: "MUMS-A-M-06-09 ExecutionLatencyMonitor"
+
+# ============================================================================
+# DATA / HEALTH SCHEDULES
+# Continuous background checks.
+# ============================================================================
+data_schedules:
+
+  # --------------------------------------------------------------------------
+  # Data quality — every 15 min
+  # --------------------------------------------------------------------------
+  mums_data_quality:
+    cron: "*/15 * * * *"
+    tz: "Europe/Berlin"
+    target_skill: "mums-data-quality"
+    args:
+      feed: "all"
+    enabled: true
+    risk_mode: "locked"
+    description: "Feed freshness + completeness check."
+    scheduleable: true
+    owner_crew: "MUMS-C-F-09 DataOps"
+    owner_agent: "MUMS-A-F-09-08 StorageBudgetReporter"
+
+  # --------------------------------------------------------------------------
+  # Storage budget — every 6 hours
+  # --------------------------------------------------------------------------
+  mums_storage_budget:
+    cron: "0 */6 * * *"
+    tz: "Europe/Berlin"
+    target_skill: "mums-storage-budget"
+    args:
+      scope: "all"
+    enabled: true
+    risk_mode: "locked"
+    description: "Storage budget vs usage report."
+    scheduleable: true
+    owner_crew: "MUMS-C-F-09 DataOps"
+    owner_agent: "MUMS-A-F-09-08 StorageBudgetReporter"
+
+  # --------------------------------------------------------------------------
+  # LLM budget — every 4 hours
+  # --------------------------------------------------------------------------
+  mums_llm_budget:
+    cron: "0 */4 * * *"
+    tz: "Europe/Berlin"
+    target_skill: "mums-llm-budget"
+    args:
+      since: "now-4h"
+      group_by: "tier"
+    enabled: true
+    risk_mode: "locked"
+    description: "LLM token + cost report."
+    scheduleable: true
+    owner_crew: "MUMS-C-M-12 HermesExternalOrchestrator"
+    owner_agent: "MUMS-A-M-12-05 HermesStateInspector"
+
+# ============================================================================
+# INCIDENT / AUDIT SCHEDULES
+# ============================================================================
+incident_schedules:
+
+  # --------------------------------------------------------------------------
+  # Daily backup verification — 02:00
+  # --------------------------------------------------------------------------
+  mums_daily_backup_verify:
+    cron: "0 2 * * *"
+    tz: "Europe/Berlin"
+    target_skill: "mums-execution-health"
+    args:
+      venue: "all"
+      since: "now-24h"
+      include_backups: true
+    enabled: true
+    risk_mode: "locked"
+    description: "Verify PG/MinIO/Elastic backups are restorable."
+    scheduleable: true
+    owner_crew: "MUMS-C-F-09 DataOps"
+    owner_agent: "MUMS-A-F-09-05 BackupVerifier"
+
+  # --------------------------------------------------------------------------
+  # Weekly cold archive — 03:00 Sunday
+  # --------------------------------------------------------------------------
+  mums_weekly_cold_archive:
+    cron: "0 3 * * 0"
+    tz: "Europe/Berlin"
+    target_skill: "mums-knowledge-sync"
+    args:
+      target: "cold_archive"
+    enabled: true
+    risk_mode: "locked"
+    description: "Cold-archive audit chain + KBs weekly."
+    scheduleable: true
+    owner_crew: "MUMS-C-M-04 JournalAudit"
+    owner_agent: "MUMS-A-M-04-03 ColdStorageCurator"
+
+# ============================================================================
+# EVENT-TRIGGERED SCHEDULES
+# These run on event conditions, not cron. See MUMS_TRIGGER_PRESETS.yaml.
+# ============================================================================
+trigger_schedules_see: MUMS_TRIGGER_PRESETS.yaml
+
+# ============================================================================
+# QUIET-HOURS OVERRIDES
+# These schedules are SILENCED during quiet hours by the operator persona.
+# Override keyword: MUM-STOP (configured per persona).
+# ============================================================================
+quiet_hours_compatible_schedules:
+  - mums_daily_digest           # 08:30 is within market hours, not quiet
+  - mums_weekly_strategy        # 10:00 Saturday, not quiet
+  - mums_monthly_postmortem     # 10:00 first Sunday, not quiet
+  - mums_rhythm_summary         # every 6h, may hit quiet
+  - mums_market_open_status     # 09:00 weekdays, not quiet
+  - mums_market_close_pnl       # 17:30 weekdays, not quiet
+  - mums_intraday_execution_health  # market hours only
+  - mums_data_quality           # every 15min, may hit quiet
+  - mums_storage_budget         # every 6h, may hit quiet
+  - mums_llm_budget             # every 4h, may hit quiet
+  - mums_daily_backup_verify    # 02:00 — quiet hours, silenced
+  - mums_weekly_cold_archive    # 03:00 Sunday — quiet hours, silenced
+
+# ============================================================================
+# SCHEDULER CONFIGURATION
+# ============================================================================
+scheduler_config:
+  max_concurrent_schedules: 50
+  default_max_runtime_seconds: 600
+  default_max_retries: 3
+  default_retry_backoff_seconds: 30
+  on_failure: "incident-declare"
+  on_repeated_failure: "kill-switch-recommend"
+
+# ============================================================================
+# PERSONA OVERRIDES
+# Each operator persona may override cron times. See MUMS_OPERATOR_PERSONAS.yaml.
+# ============================================================================
+persona_overrides:
+  quiet:
+    mums_daily_digest: { cron: "30 8 * * 1-5" }      # no change
+    mums_intraday_execution_health: { enabled: false } # disabled in quiet
+  active:
+    mums_daily_digest:
+      - { cron: "30 8 * * 1-5" }     # morning
+      - { cron: "30 12 * * 1-5" }    # midday
+      - { cron: "30 17 * * 1-5" }    # eod
+  crisis:
+    mums_daily_digest:
+      - { cron: "*/30 9-17 * * 1-5" }  # every 30 min during market hours
+    mums_intraday_execution_health: { cron: "*/5 9-17 * * 1-5" }  # every 5 min

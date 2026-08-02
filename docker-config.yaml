@@ -1,0 +1,949 @@
+# FILESTRUCTURE: addons/agent/shizoai-react/docker-config.yaml
+# Healthchecks removed from config (moved to compose) — PHASE_8_17_HEALTHCHECKS_MOVED_TO_COMPOSE
+# Web labels synced from compose (PHASE 8.16) — PHASE_8_16_WEB_LABELS_SYNCED
+# Generated from app/assets/template-compose/docker-config.yaml (Schema A — 16 dynamic variants)
+# Per-service port: ${PORT_SHIZOAI_REACT_WEB:-3021} — change in variables.env or override per-instance.
+services:
+
+
+# =======================================================
+# DYNAMIC LAN: with OPEN PORTS ON HOST
+# =======================================================
+  dynamic-cpu-limited-lan-single:
+    labels:
+      - "o0rb.routing.auth=false"
+      - "o0rb.routing.iframe=false"
+      - "o0rb.routing.expose_tor=false"
+      - "o0rb.routing.expose_public=false"
+    ports:
+      - "${PORT_SHIZOAI_REACT_WEB:-3021}:3021"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+
+
+# =======================================================
+# SWARM DOCKER INSTANCE CONFIGGS — values to be defined in PHASE 8.10
+# =======================================================
+
+  dynamic-cpu-limited-lan-swarm:
+    labels:
+      - "o0rb.routing.auth=false"
+      - "o0rb.routing.iframe=false"
+      - "o0rb.routing.expose_tor=false"
+      - "o0rb.routing.expose_public=false"
+    ports:
+      - mode: ingress
+        target: 3021
+        published: ${PORT_SHIZOAI_REACT_WEB:-3021}
+        protocol: tcp
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+  dynamic-cpu-unlimited-lan-single:
+    labels:
+      - "o0rb.routing.auth=false"
+      - "o0rb.routing.iframe=false"
+      - "o0rb.routing.expose_tor=false"
+      - "o0rb.routing.expose_public=false"
+    ports:
+      - "${PORT_SHIZOAI_REACT_WEB:-3021}:3021"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+
+  dynamic-cpu-unlimited-lan-swarm:
+    labels:
+      - "o0rb.routing.auth=false"
+      - "o0rb.routing.iframe=false"
+      - "o0rb.routing.expose_tor=false"
+      - "o0rb.routing.expose_public=false"
+    ports:
+      - mode: ingress
+        target: 3021
+        published: ${PORT_SHIZOAI_REACT_WEB:-3021}
+        protocol: tcp
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+  dynamic-gpu-limited-lan-single:
+    labels:
+      - "o0rb.routing.auth=false"
+      - "o0rb.routing.iframe=false"
+      - "o0rb.routing.expose_tor=false"
+      - "o0rb.routing.expose_public=false"
+    ports:
+      - "${PORT_SHIZOAI_REACT_WEB:-3021}:3021"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+           
+  dynamic-gpu-limited-lan-swarm:
+    labels:
+      - "o0rb.routing.auth=false"
+      - "o0rb.routing.iframe=false"
+      - "o0rb.routing.expose_tor=false"
+      - "o0rb.routing.expose_public=false"
+    ports:
+      - mode: ingress
+        target: 3021
+        published: ${PORT_SHIZOAI_REACT_WEB:-3021}
+        protocol: tcp
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+           
+  dynamic-gpu-unlimited-lan-single:
+    labels:
+      - "o0rb.routing.auth=false"
+      - "o0rb.routing.iframe=false"
+      - "o0rb.routing.expose_tor=false"
+      - "o0rb.routing.expose_public=false"
+    ports:
+      - "${PORT_SHIZOAI_REACT_WEB:-3021}:3021"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+        reservations:
+          devices:
+            - driver:  ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+  
+
+# =======================================================
+# DYNAMIC WEB: via Caddy & Sablier
+# =======================================================
+  dynamic-gpu-unlimited-lan-swarm:
+    labels:
+      - "o0rb.routing.auth=false"
+      - "o0rb.routing.iframe=false"
+      - "o0rb.routing.expose_tor=false"
+      - "o0rb.routing.expose_public=false"
+    ports:
+      - mode: ingress
+        target: 3021
+        published: ${PORT_SHIZOAI_REACT_WEB:-3021}
+        protocol: tcp
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+        reservations:
+          devices:
+            - driver:  ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+  
+# =======================================================
+# DYNAMIC WEB: via Caddy & Sablier
+# =======================================================
+  dynamic-cpu-limited-web-single:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.iframe=true"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+
+  dynamic-cpu-limited-web-swarm:
+    labels:
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.grafana.datasource=true"
+      - "o0rb.grafana.dashboard=true"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+      replicas: 2
+      placement:
+        constraints:
+          - node.role == worker
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+
+  dynamic-cpu-unlimited-web-single:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.iframe=true"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+
+  dynamic-cpu-unlimited-web-swarm:
+    labels:
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.grafana.datasource=true"
+      - "o0rb.grafana.dashboard=true"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+      replicas: 2
+      placement:
+        constraints:
+          - node.role == worker
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+
+  dynamic-gpu-limited-web-single:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.iframe=true"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+
+  dynamic-gpu-limited-web-swarm:
+    labels:
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.grafana.datasource=true"
+      - "o0rb.grafana.dashboard=true"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+      replicas: 2
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+
+  dynamic-gpu-unlimited-web-single:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.iframe=true"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+        reservations:
+          devices:
+            - driver:  ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+  
+
+# =======================================================
+# DYNAMIC TOR: automated via onion-router
+# =======================================================
+  dynamic-gpu-unlimited-web-swarm:
+    labels:
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.grafana.datasource=true"
+      - "o0rb.grafana.dashboard=true"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+      replicas: 2
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+        reservations:
+          devices:
+            - driver:  ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+  
+
+# =======================================================
+# DYNAMIC TOR: automated via onion-router
+# =======================================================
+  dynamic-cpu-limited-tor-single:
+    labels:
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.expose_public=false"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+
+  dynamic-cpu-limited-tor-swarm:
+    labels:
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.expose_public=false"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.onion_router == true
+      update_config:
+        parallelism: 1
+        delay: 30s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+
+  dynamic-cpu-unlimited-tor-single:
+    labels:
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.expose_public=false"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+
+
+  dynamic-cpu-unlimited-tor-swarm:
+    labels:
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.expose_public=false"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.onion_router == true
+      update_config:
+        parallelism: 1
+        delay: 30s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+
+
+  dynamic-gpu-limited-tor-single:
+    labels:
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.expose_public=false"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+
+  dynamic-gpu-limited-tor-swarm:
+    labels:
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.expose_public=false"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+          - node.labels.onion_router == true
+      update_config:
+        parallelism: 1
+        delay: 30s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+
+  dynamic-gpu-unlimited-tor-single:
+    labels:
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.expose_public=false"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+        reservations:
+          devices:
+            - driver:  ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+
+
+# =======================================================
+# DYNAMIC ALL NETs : LAN, WEB & TOR 
+# =======================================================
+  dynamic-gpu-unlimited-tor-swarm:
+    labels:
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+      - "o0rb.routing.expose_public=false"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+          - node.labels.onion_router == true
+      update_config:
+        parallelism: 1
+        delay: 30s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+        reservations:
+          devices:
+            - driver:  ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+
+
+# =======================================================
+# DYNAMIC ALL NETs : LAN, WEB & TOR 
+# =======================================================
+  dynamic-cpu-limited-all-single:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.expose_public=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+    ports:
+      - "${PORT_SHIZOAI_REACT_WEB:-3021}:3021"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+
+  dynamic-cpu-limited-all-swarm:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.expose_public=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+    ports:
+      - mode: ingress
+        target: 3021
+        published: ${PORT_SHIZOAI_REACT_WEB:-3021}
+        protocol: tcp
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.onion_router == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+  dynamic-cpu-unlimited-all-single:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.expose_public=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+    ports:
+      - "${PORT_SHIZOAI_REACT_WEB:-3021}:3021"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+
+  dynamic-cpu-unlimited-all-swarm:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.expose_public=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+    ports:
+      - mode: ingress
+        target: 3021
+        published: ${PORT_SHIZOAI_REACT_WEB:-3021}
+        protocol: tcp
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.onion_router == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+  dynamic-gpu-limited-all-single:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.expose_public=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+    ports:
+      - "${PORT_SHIZOAI_REACT_WEB:-3021}:3021"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+
+  dynamic-gpu-limited-all-swarm:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.expose_public=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+    ports:
+      - mode: ingress
+        target: 3021
+        published: ${PORT_SHIZOAI_REACT_WEB:-3021}
+        protocol: tcp
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+          - node.labels.onion_router == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+  dynamic-gpu-unlimited-all-single:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.expose_public=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+    ports:
+      - "${PORT_SHIZOAI_REACT_WEB:-3021}:3021"
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+        reservations:
+          devices:
+            - driver:  ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+
+  dynamic-gpu-unlimited-all-swarm:
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=shizoai_react${INSTANCE_SUFFIX}"
+      - "o0rb.routing.tor_caddy_port=${TOR_PORT_SHIZOAI_REACT:-9001}"
+      - "o0rb.routing.expose_tor=true"
+      - "o0rb.routing.expose_public=true"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.routing.tls_mode=full" 
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=true"
+    ports:
+      - mode: ingress
+        target: 3021
+        published: ${PORT_SHIZOAI_REACT_WEB:-3021}
+        protocol: tcp
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+          - node.labels.onion_router == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+        reservations:
+          devices:
+            - driver:  ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+
+
+  dynamic-cpu-limited-none-single:
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+
+
+  dynamic-cpu-limited-none-swarm:
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+
+  dynamic-cpu-unlimited-none-single:
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+
+
+  dynamic-cpu-unlimited-none-swarm:
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+
+  dynamic-gpu-limited-none-single:
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+
+
+  dynamic-gpu-limited-none-swarm:
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_LIMITED:-6}
+          memory: ${RESOURCES_RAM_LIMITED:-16gb}
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_LIMITED:-1}
+              capabilities: [gpu]
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+
+  dynamic-gpu-unlimited-none-single:
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+
+
+  dynamic-gpu-unlimited-none-swarm:
+    deploy:
+      resources:
+        limits:
+          cpus: ${RESOURCES_CPU_FULL:-8}
+          memory: ${RESOURCES_RAM_FULL:-32gb}
+        reservations:
+          devices:
+            - driver: ${RESOURCE_GPU_DRIVER:-nvidia}
+              count: ${RESOURCES_GPU_FULL:-1}
+              capabilities: [gpu]
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+          - node.labels.gpu == true
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      rollback_config:
+        parallelism: 0
+        order: stop-first
+
+
+# 4th routing variant 'none' added (PHASE 8.17) — PHASE_8_17_NONE_VARIANTS_ADDED

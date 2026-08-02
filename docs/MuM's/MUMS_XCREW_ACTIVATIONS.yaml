@@ -1,0 +1,2425 @@
+# MuM's Cross-Crew Activations
+# Multiple-unified-Master'Swarm / Megalodon planning artifact
+
+# 321 agents × up to 3 cross-crew activations = max 963 slots.
+# Each agent's effective capability set = INTERSECTION (not union)
+# of agent bundles × crew allowed_bundles.
+#
+# See MUMS_AGENT_ROSTER_PLAN.md §7 for cross-crew activation policy.
+
+schema_version: 0.1.0
+artifact: MUMS_XCREW_ACTIVATIONS
+status: concept
+created_for: shizoai-react/assets/megalodon
+total_agents: 321
+max_per_agent: 3
+max_total_slots: 963
+
+activations:
+  - agent_id: "MUMS-A-F-01-01"
+    primary_crew: "MUMS-C-F-01 OrderBookAnalyst"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-01-02"
+    primary_crew: "MUMS-C-F-01 CandleHistorian"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-01-03"
+    primary_crew: "MUMS-C-F-01 TickerLivenessWatch"
+    role: "heartbeat"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-F-01-04"
+    primary_crew: "MUMS-C-F-01 FundingRateMonitor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-01-05"
+    primary_crew: "MUMS-C-F-01 BasisSpreadScout"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-01-06"
+    primary_crew: "MUMS-C-F-01 StablecoinPegSentinel"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-01-07"
+    primary_crew: "MUMS-C-F-01 CrossExchangePriceConsolidator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-01-08"
+    primary_crew: "MUMS-C-F-01 LiquidityFragmentMapper"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-01-09"
+    primary_crew: "MUMS-C-F-01 ExchangeHealthWatcher"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-F-02-01"
+    primary_crew: "MUMS-C-F-02 TwitterSentimentReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-02-02"
+    primary_crew: "MUMS-C-F-02 RedditSentimentReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-02-03"
+    primary_crew: "MUMS-C-F-02 NewsSentimentReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-02-04"
+    primary_crew: "MUMS-C-F-02 WhaleWalletWatcher"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-02-05"
+    primary_crew: "MUMS-C-F-02 MempoolWhaleSpotter"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-02-06"
+    primary_crew: "MUMS-C-F-02 FearGreedCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-02-07"
+    primary_crew: "MUMS-C-F-02 GoogleTrendsScout"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-02-08"
+    primary_crew: "MUMS-C-F-02 GeopoliticalEventReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-02-09"
+    primary_crew: "MUMS-C-F-02 CrossSourceSentimentFuser"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-F-03-01"
+    primary_crew: "MUMS-C-F-03 CandlePatternSpotter"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-01", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-03-02"
+    primary_crew: "MUMS-C-F-03 IndicatorCalculator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-01", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-03-03"
+    primary_crew: "MUMS-C-F-03 MultiTimeframeAligner"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-01", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-03-04"
+    primary_crew: "MUMS-C-F-03 RegimeDetector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-01", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-03-05"
+    primary_crew: "MUMS-C-F-03 VolatilitySurfaceAnalyst"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-01", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-03-06"
+    primary_crew: "MUMS-C-F-03 StatisticalArbitrageSpotter"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-01", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-03-07"
+    primary_crew: "MUMS-C-F-03 SupportResistanceMapper"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-01", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-03-08"
+    primary_crew: "MUMS-C-F-03 ChartAnomalyDetector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-01", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-03-09"
+    primary_crew: "MUMS-C-F-03 TimeSeriesSanityChecker"
+    role: "heartbeat"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-F-04-01"
+    primary_crew: "MUMS-C-F-04 OnchainFlowScout"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-04-02"
+    primary_crew: "MUMS-C-F-04 TokenomicsReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-04-03"
+    primary_crew: "MUMS-C-F-04 ProtocolFundamentals"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-04-04"
+    primary_crew: "MUMS-C-F-04 StablecoinDepegWatcher"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-04-05"
+    primary_crew: "MUMS-C-F-04 BridgeActivityWatcher"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-04-06"
+    primary_crew: "MUMS-C-F-04 DeFiLiquidityMapper"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-04-07"
+    primary_crew: "MUMS-C-F-04 ValidatorHealthMonitor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-04-08"
+    primary_crew: "MUMS-C-F-04 TokenUnlockCalendarCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-04-09"
+    primary_crew: "MUMS-C-F-04 SectorHeatmapBuilder"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-F-05-01"
+    primary_crew: "MUMS-C-F-05 CentralBankCalendarWatcher"
+    role: "heartbeat"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-F-05-02"
+    primary_crew: "MUMS-C-F-05 RatesCurveReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-05-03"
+    primary_crew: "MUMS-C-F-05 CPI"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-05-04"
+    primary_crew: "MUMS-C-F-05 FXMacroNarrativeBuilder"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-F-05-05"
+    primary_crew: "MUMS-C-F-05 SovereignSpreadMonitor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-05-06"
+    primary_crew: "MUMS-C-F-05 CommodityCorrelator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-05-07"
+    primary_crew: "MUMS-C-F-05 SafeHavenFlowTracker"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-05-08"
+    primary_crew: "MUMS-C-F-05 MacroCalendarCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-05-09"
+    primary_crew: "MUMS-C-F-05 CrossCurrencyCarryMapper"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-F-06-01"
+    primary_crew: "MUMS-C-F-06 SectorRotationScout"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-06-02"
+    primary_crew: "MUMS-C-F-06 EarningsCalendarCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-06-03"
+    primary_crew: "MUMS-C-F-06 ThemeToValueChainMapper"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-06-04"
+    primary_crew: "MUMS-C-F-06 IndexConstituencyWatcher"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-06-05"
+    primary_crew: "MUMS-C-F-06 ETFflowReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-06-06"
+    primary_crew: "MUMS-C-F-06 DividendCalendarCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-06-07"
+    primary_crew: "MUMS-C-F-06 MarketBreadthAnalyst"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-06-08"
+    primary_crew: "MUMS-C-F-06 RegimeToStrategyFitter"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-06-09"
+    primary_crew: "MUMS-C-F-06 MacroSynthesizer"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-F-07-01"
+    primary_crew: "MUMS-C-F-07 RSSHubCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-07-02"
+    primary_crew: "MUMS-C-F-07 SearXNGSweepOperator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-07-03"
+    primary_crew: "MUMS-C-F-07 ElasticNewsQueryRunner"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-07-04"
+    primary_crew: "MUMS-C-F-07 CrisisNewsClassifier"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-07-05"
+    primary_crew: "MUMS-C-F-07 MultilingualNewsTranslator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-07-06"
+    primary_crew: "MUMS-C-F-07 FilingAndAnnouncementWatcher"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-07-07"
+    primary_crew: "MUMS-C-F-07 RegulatorUpdateWatcher"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-07-08"
+    primary_crew: "MUMS-C-F-07 PressReleaseCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-07-09"
+    primary_crew: "MUMS-C-F-07 NewsDeduplicatorLinker"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-F-08-01"
+    primary_crew: "MUMS-C-F-08 BulkDownloadOperator"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-10", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-F-08-02"
+    primary_crew: "MUMS-C-F-08 ArchiveCompressor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-09", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-08-03"
+    primary_crew: "MUMS-C-F-08 DocumentOCRExtractor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-09", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-08-04"
+    primary_crew: "MUMS-C-F-08 ImageMetadataReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-09", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-08-05"
+    primary_crew: "MUMS-C-F-08 TableExtractor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-09", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-08-06"
+    primary_crew: "MUMS-C-F-08 URLScopeGuardian"
+    role: "gatekeeper"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-F-08-07"
+    primary_crew: "MUMS-C-F-08 LicenseComplianceLogger"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-09", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-08-08"
+    primary_crew: "MUMS-C-F-08 MinIOEvidenceStorer"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-10", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-F-08-09"
+    primary_crew: "MUMS-C-F-08 ElasticIndexerLinker"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-F-09-01"
+    primary_crew: "MUMS-C-F-09 PostgresSchemaCustodian"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-10", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-F-09-02"
+    primary_crew: "MUMS-C-F-09 SpherionGalaxyCurator"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-10", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-F-09-03"
+    primary_crew: "MUMS-C-F-09 MinIOLifecycleManager"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-10", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-F-09-04"
+    primary_crew: "MUMS-C-F-09 ElasticIndexHygienist"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-10", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-F-09-05"
+    primary_crew: "MUMS-C-F-09 BackupVerifier"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-08", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-09-06"
+    primary_crew: "MUMS-C-F-09 RetentionPolicyEnforcer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-08", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-09-07"
+    primary_crew: "MUMS-C-F-09 SnapshotScheduler"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-08", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-F-09-08"
+    primary_crew: "MUMS-C-F-09 StorageBudgetReporter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-F-09-09"
+    primary_crew: "MUMS-C-F-09 AuditLogRotator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-08", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-01"
+    primary_crew: "MUMS-C-C-01 PolicyGatekeeper"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-C-01-02"
+    primary_crew: "MUMS-C-C-01 ForecastDirector"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-C-01-03"
+    primary_crew: "MUMS-C-C-01 HeadOfExecution"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-C-01-04"
+    primary_crew: "MUMS-C-C-01 TradeIntentsRouter"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-05"
+    primary_crew: "MUMS-C-C-01 VenueSelector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-06"
+    primary_crew: "MUMS-C-C-01 SlippageEstimator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-07"
+    primary_crew: "MUMS-C-C-01 OrderSizer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-08"
+    primary_crew: "MUMS-C-C-01 CrossVenueArbScout"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-09"
+    primary_crew: "MUMS-C-C-01 TWAPOrchestrator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-10"
+    primary_crew: "MUMS-C-C-01 VWAPOrchestrator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-11"
+    primary_crew: "MUMS-C-C-01 FundingArbitrageScout"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-12"
+    primary_crew: "MUMS-C-C-01 PositionLifecycleManager"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-13"
+    primary_crew: "MUMS-C-C-01 SessionStateCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-01-14"
+    primary_crew: "MUMS-C-C-01 HandoffToExecutionDesk"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-C-01-15"
+    primary_crew: "MUMS-C-C-01 PostTradeReporter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-C-01-16"
+    primary_crew: "MUMS-C-C-01 HeartbeatOperator"
+    role: "heartbeat"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-C-01-17"
+    primary_crew: "MUMS-C-C-01 DailyPostMortemDrafter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-C-01-18"
+    primary_crew: "MUMS-C-C-01 WeeklyStrategyReviewer"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-C-02-01"
+    primary_crew: "MUMS-C-C-02 IndicatorEngineer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-02"
+    primary_crew: "MUMS-C-C-02 BacktestDesigner"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-03"
+    primary_crew: "MUMS-C-C-02 StatisticalArbitrageEngineer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-04"
+    primary_crew: "MUMS-C-C-02 MeanReversionModeler"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-05"
+    primary_crew: "MUMS-C-C-02 MomentumModeler"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-06"
+    primary_crew: "MUMS-C-C-02 VolatilityModeler"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-07"
+    primary_crew: "MUMS-C-C-02 FactorExposureAnalyst"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-08"
+    primary_crew: "MUMS-C-C-02 CorrelationMapper"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-09"
+    primary_crew: "MUMS-C-C-02 RegimeFitter"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-10"
+    primary_crew: "MUMS-C-C-02 FeatureEngineer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-11"
+    primary_crew: "MUMS-C-C-02 WalkForwardValidator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-12"
+    primary_crew: "MUMS-C-C-02 MonteCarloSimulator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-13"
+    primary_crew: "MUMS-C-C-02 ParameterOptimizer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-14"
+    primary_crew: "MUMS-C-C-02 DriftDetector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-15"
+    primary_crew: "MUMS-C-C-02 AlphaDecayAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-16"
+    primary_crew: "MUMS-C-C-02 SyntheticDataCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-17"
+    primary_crew: "MUMS-C-C-02 LibraryVersionCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-02-18"
+    primary_crew: "MUMS-C-C-02 ReproducibilityGuard"
+    role: "gatekeeper"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-C-03-01"
+    primary_crew: "MUMS-C-C-03 OptionPricer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-02"
+    primary_crew: "MUMS-C-C-03 GreeksCalculator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-03"
+    primary_crew: "MUMS-C-C-03 VolatilitySurfaceBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-04"
+    primary_crew: "MUMS-C-C-03 ImpliedVolSurfaceFitter"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-05"
+    primary_crew: "MUMS-C-C-03 HistoricalVolCalibrator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-06"
+    primary_crew: "MUMS-C-C-03 SkewKurtosisReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-07"
+    primary_crew: "MUMS-C-C-03 StrategyBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-08"
+    primary_crew: "MUMS-C-C-03 StrategyBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-09"
+    primary_crew: "MUMS-C-C-03 StrategyBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-10"
+    primary_crew: "MUMS-C-C-03 EarningsIVCrushAnalyst"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-11"
+    primary_crew: "MUMS-C-C-03 DividendRiskAdjuster"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-12"
+    primary_crew: "MUMS-C-C-03 ExerciseAssignmentRiskReader"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-13"
+    primary_crew: "MUMS-C-C-03 PinRiskMapper"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-14"
+    primary_crew: "MUMS-C-C-03 EarlyAssignmentMonitor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-15"
+    primary_crew: "MUMS-C-C-03 PositionGreeksAggregator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-16"
+    primary_crew: "MUMS-C-C-03 HedgeConstructionEngineer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-17"
+    primary_crew: "MUMS-C-C-03 VegaTailRiskAnalyst"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-03-18"
+    primary_crew: "MUMS-C-C-03 OptionsStrategyReviewer"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-C-04-01"
+    primary_crew: "MUMS-C-C-04 StrategyDSLCompiler"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-02"
+    primary_crew: "MUMS-C-C-04 DataIngestCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-03"
+    primary_crew: "MUMS-C-C-04 WalkForwardOperator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-04"
+    primary_crew: "MUMS-C-C-04 CombinatorialPurgedCVOperator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-05"
+    primary_crew: "MUMS-C-C-04 SlippageAndFeeModeler"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-06"
+    primary_crew: "MUMS-C-C-04 BenchmarkComparer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-07"
+    primary_crew: "MUMS-C-C-04 DrawdownAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-08"
+    primary_crew: "MUMS-C-C-04 StrategyRobustnessReviewer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-09"
+    primary_crew: "MUMS-C-C-04 OverfittingDetector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-10"
+    primary_crew: "MUMS-C-C-04 RegimeConditionalAnalyst"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-11"
+    primary_crew: "MUMS-C-C-04 CapacityConstrainEstimatior"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-12"
+    primary_crew: "MUMS-C-C-04 StrategyLifecycleCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-13"
+    primary_crew: "MUMS-C-C-04 StrategyRegressionTester"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-14"
+    primary_crew: "MUMS-C-C-04 BacktestReportBuilder"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-C-04-15"
+    primary_crew: "MUMS-C-C-04 BacktestFailureInvestigator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-16"
+    primary_crew: "MUMS-C-C-04 BacktestVersionCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-17"
+    primary_crew: "MUMS-C-C-04 BacktestStorageCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-03", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-04-18"
+    primary_crew: "MUMS-C-C-04 BacktestHandOffToRisk"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-C-05-01"
+    primary_crew: "MUMS-C-C-05 ForecastDirector"
+    role: "gatekeeper"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-C-05-02"
+    primary_crew: "MUMS-C-C-05 ModelRegistryCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-03"
+    primary_crew: "MUMS-C-C-05 TrainingDataCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-04"
+    primary_crew: "MUMS-C-C-05 FeaturePipelineBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-05"
+    primary_crew: "MUMS-C-C-05 HyperparameterSweeper"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-06"
+    primary_crew: "MUMS-C-C-05 ForecastQualityAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-07"
+    primary_crew: "MUMS-C-C-05 DriftMonitor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-08"
+    primary_crew: "MUMS-C-C-05 AblationRunner"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-09"
+    primary_crew: "MUMS-C-C-05 CausalSignalExtractionEngineer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-10"
+    primary_crew: "MUMS-C-C-05 CounterfactualEvaluator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-11"
+    primary_crew: "MUMS-C-C-05 ForecastEnsembleBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-12"
+    primary_crew: "MUMS-C-C-05 ForecastConfidenceScorer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-13"
+    primary_crew: "MUMS-C-C-05 ForecastFailureReviewer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-14"
+    primary_crew: "MUMS-C-C-05 ForecastReplayer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-15"
+    primary_crew: "MUMS-C-C-05 ForecastArchiveCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-16"
+    primary_crew: "MUMS-C-C-05 ForecastHandoffContractAuthor"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-C-05-17"
+    primary_crew: "MUMS-C-C-05 ForecastConsumerFeedback"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-05-18"
+    primary_crew: "MUMS-C-C-05 ForecastDriftPostmortem"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-C-06-01"
+    primary_crew: "MUMS-C-C-06 VaRCalculator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-02"
+    primary_crew: "MUMS-C-C-06 StressScenarioRunner"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-03"
+    primary_crew: "MUMS-C-C-06 CorrelationMatrixBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-04"
+    primary_crew: "MUMS-C-C-06 DrawdownCurveMapper"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-05"
+    primary_crew: "MUMS-C-C-06 BetaExposureMapper"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-06"
+    primary_crew: "MUMS-C-C-06 LiquidityRiskModeller"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-07"
+    primary_crew: "MUMS-C-C-06 ConcentrationRiskAnalyst"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-08"
+    primary_crew: "MUMS-C-C-06 ScenarioLibraryCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-09"
+    primary_crew: "MUMS-C-C-06 TailRiskAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-10"
+    primary_crew: "MUMS-C-C-06 BlackSwanDetector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-11"
+    primary_crew: "MUMS-C-C-06 FlashCrashSentinel"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-12"
+    primary_crew: "MUMS-C-C-06 FundingRateRiskModeller"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-13"
+    primary_crew: "MUMS-C-C-06 BasisRiskModeller"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-14"
+    primary_crew: "MUMS-C-C-06 CounterpartyRiskModeller"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-15"
+    primary_crew: "MUMS-C-C-06 ModelRiskReviewer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-16"
+    primary_crew: "MUMS-C-C-06 RiskBudgetAllocator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-17"
+    primary_crew: "MUMS-C-C-06 RiskLimitRecommendationAuthor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-C-06-18"
+    primary_crew: "MUMS-C-C-06 RiskReportDrafter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-11", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-01-01"
+    primary_crew: "MUMS-C-M-01 CRO"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-M-01-02"
+    primary_crew: "MUMS-C-M-01 PortfolioRiskStateCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-01-03"
+    primary_crew: "MUMS-C-M-01 LimitEnforcer"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-M-01-04"
+    primary_crew: "MUMS-C-M-01 DrawdownWatchdog"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-01-05"
+    primary_crew: "MUMS-C-M-01 CorrelationWatchdog"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-01-06"
+    primary_crew: "MUMS-C-M-01 LiquidityWatchdog"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-01-07"
+    primary_crew: "MUMS-C-M-01 KillSwitchOperator"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-M-01-08"
+    primary_crew: "MUMS-C-M-01 RiskReportDrafter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-01-09"
+    primary_crew: "MUMS-C-M-01 RiskVetoCoSigner"
+    role: "veto_cosigner"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "veto_cosigner_handoff"}
+
+  - agent_id: "MUMS-A-M-01-10"
+    primary_crew: "MUMS-C-M-01 CrisisModeActivator"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-M-01-11"
+    primary_crew: "MUMS-C-M-01 PostMortemAuthor"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-02-01"
+    primary_crew: "MUMS-C-M-02 CSO"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-M-02-02"
+    primary_crew: "MUMS-C-M-02 PolicyVersionCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-02-03"
+    primary_crew: "MUMS-C-M-02 CredentialVaultCustodian"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-M-02-04"
+    primary_crew: "MUMS-C-M-02 ApprovalChainAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-02-05"
+    primary_crew: "MUMS-C-M-02 PermissionMatrixCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-02-06"
+    primary_crew: "MUMS-C-M-02 ApprovalWorkflowGatekeeper"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-M-02-07"
+    primary_crew: "MUMS-C-M-02 TransactionPreflightAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-02-08"
+    primary_crew: "MUMS-C-M-02 AuditChainSigner"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-M-02-09"
+    primary_crew: "MUMS-C-M-02 IncidentPostureLead"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-M-02-10"
+    primary_crew: "MUMS-C-M-02 RegulatoryChangeWatcher"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-03", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-02-11"
+    primary_crew: "MUMS-C-M-02 ComplianceReporter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-03-01"
+    primary_crew: "MUMS-C-M-03 MempoolSandwichDetector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-03-02"
+    primary_crew: "MUMS-C-M-03 PrivateMempoolRouter"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-03-03"
+    primary_crew: "MUMS-C-M-03 FrontRunningDetector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-03-04"
+    primary_crew: "MUMS-C-M-03 SlippagePreflightAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-03-05"
+    primary_crew: "MUMS-C-M-03 OraclePriceConsistencyAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-03-06"
+    primary_crew: "MUMS-C-M-03 BridgeSecurityPreflight"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-03-07"
+    primary_crew: "MUMS-C-M-03 ContractApprovalAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-03-08"
+    primary_crew: "MUMS-C-M-03 HoneypotDetector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-03-09"
+    primary_crew: "MUMS-C-M-03 TokenSecurityScanner"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-03-10"
+    primary_crew: "MUMS-C-M-03 ReentrancyGuardAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-02", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-03-11"
+    primary_crew: "MUMS-C-M-03 MEVReportDrafter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-04-01"
+    primary_crew: "MUMS-C-M-04 AuditChainIngestOperator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-04-02"
+    primary_crew: "MUMS-C-M-04 AuditChainSigner"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-04-03"
+    primary_crew: "MUMS-C-M-04 ColdStorageCurator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-04-04"
+    primary_crew: "MUMS-C-M-04 AuditChainIntegrityVerifier"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-11", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-04-05"
+    primary_crew: "MUMS-C-M-04 EvidenceHashChainAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-11", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-04-06"
+    primary_crew: "MUMS-C-M-04 SnapshotRetentionCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-11", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-04-07"
+    primary_crew: "MUMS-C-M-04 AuditQueryBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-11", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-04-08"
+    primary_crew: "MUMS-C-M-04 AuditExporter"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-11", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-04-09"
+    primary_crew: "MUMS-C-M-04 AuditAnomalyDetective"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-11", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-04-10"
+    primary_crew: "MUMS-C-M-04 AuditReportDrafter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-11", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-04-11"
+    primary_crew: "MUMS-C-M-04 AuditRetentionEnforcer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-11", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-05-01"
+    primary_crew: "MUMS-C-M-05 GalaxyCurator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-05-02"
+    primary_crew: "MUMS-C-M-05 BubbleArchitect"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-08", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-05-03"
+    primary_crew: "MUMS-C-M-05 EmbeddingsIndexOperator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-05-04"
+    primary_crew: "MUMS-C-M-05 KnowledgeGraphLinker"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-08", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-05-05"
+    primary_crew: "MUMS-C-M-05 VectorSearchCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-08", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-05-06"
+    primary_crew: "MUMS-C-M-05 MarkdownVaultCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-08", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-05-07"
+    primary_crew: "MUMS-C-M-05 PersonaLibraryCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-08", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-05-08"
+    primary_crew: "MUMS-C-M-05 FeedbackCorpusCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-08", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-05-09"
+    primary_crew: "MUMS-C-M-05 MemoryHygieneAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-08", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-05-10"
+    primary_crew: "MUMS-C-M-05 MemoryDriftWatchdog"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-10", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-F-08", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-05-11"
+    primary_crew: "MUMS-C-M-05 MemoryReporter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-06-01"
+    primary_crew: "MUMS-C-M-06 HeadOfExecution"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-M-06-02"
+    primary_crew: "MUMS-C-M-06 LiveOrderRouter"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-06-03"
+    primary_crew: "MUMS-C-M-06 BrokerOrderOperator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-06-04"
+    primary_crew: "MUMS-C-M-06 HummingbotOperator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-06-05"
+    primary_crew: "MUMS-C-M-06 MT5OrderOperator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-06-06"
+    primary_crew: "MUMS-C-M-06 AlpacaOrderOperator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-06-07"
+    primary_crew: "MUMS-C-M-06 IBKROrderOperator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-06-08"
+    primary_crew: "MUMS-C-M-06 ExchangeAdapterCurator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-06-09"
+    primary_crew: "MUMS-C-M-06 ExecutionLatencyMonitor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-07", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-06-10"
+    primary_crew: "MUMS-C-M-06 ExecutionPostTradeReporter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-06-11"
+    primary_crew: "MUMS-C-M-06 ExecutionFailureInvestigator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-07", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-07-01"
+    primary_crew: "MUMS-C-M-07 PaperOrderOperator"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-M-07-02"
+    primary_crew: "MUMS-C-M-07 PaperPositionCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-08", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-07-03"
+    primary_crew: "MUMS-C-M-07 PaperPnlAttributor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-08", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-07-04"
+    primary_crew: "MUMS-C-M-07 PaperStrategySandboxOwner"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-M-07-05"
+    primary_crew: "MUMS-C-M-07 PaperVsLiveComparator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-08", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-07-06"
+    primary_crew: "MUMS-C-M-07 PaperFillQualityAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-08", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-07-07"
+    primary_crew: "MUMS-C-M-07 PaperRiskBoundEnforcer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-08", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-07-08"
+    primary_crew: "MUMS-C-M-07 PaperDriftWatchdog"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-08", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-07-09"
+    primary_crew: "MUMS-C-M-07 PaperReportDrafter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-07-10"
+    primary_crew: "MUMS-C-M-07 PaperStrategyPromoter"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-M-07-11"
+    primary_crew: "MUMS-C-M-07 PaperStrategyDemoter"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-M-08-01"
+    primary_crew: "MUMS-C-M-08 NodeEditorCurator"
+    role: "owner"
+    xcrews:
+      - {crew: "MUMS-C-M-06", priority: 1, reason: "owner_handoff"}
+
+  - agent_id: "MUMS-A-M-08-02"
+    primary_crew: "MUMS-C-M-08 WorkflowAuthor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-08-03"
+    primary_crew: "MUMS-C-M-08 WorkflowReplayOperator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-08-04"
+    primary_crew: "MUMS-C-M-08 WorkflowRegressionTester"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-08-05"
+    primary_crew: "MUMS-C-M-08 WorkflowPerformanceProfiler"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-08-06"
+    primary_crew: "MUMS-C-M-08 WorkflowFailureInvestigator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-08-07"
+    primary_crew: "MUMS-C-M-08 WorkflowVersionCurator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-08-08"
+    primary_crew: "MUMS-C-M-08 WorkflowLinkerToBacktest"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-04", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-07", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-08-09"
+    primary_crew: "MUMS-C-M-08 WorkflowPromoterToExecution"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-M-08-10"
+    primary_crew: "MUMS-C-M-08 WorkflowDemoterFromExecution"
+    role: "gatekeeper"
+    xcrews:
+      - {crew: "MUMS-C-M-01", priority: 1, reason: "gatekeeper_handoff"}
+      - {crew: "MUMS-C-M-02", priority: 2, reason: "gatekeeper_handoff"}
+
+  - agent_id: "MUMS-A-M-08-11"
+    primary_crew: "MUMS-C-M-08 WorkflowReportDrafter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-09-01"
+    primary_crew: "MUMS-C-M-09 CausalModelCurator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-09-02"
+    primary_crew: "MUMS-C-M-09 CausalDAGBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-09-03"
+    primary_crew: "MUMS-C-M-09 InterventionPlanner"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-09-04"
+    primary_crew: "MUMS-C-M-09 CounterfactualRunner"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-09-05"
+    primary_crew: "MUMS-C-M-09 CausalValidator"
+    role: "gatekeeper"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-09-06"
+    primary_crew: "MUMS-C-M-09 CausalFeatureScout"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-09-07"
+    primary_crew: "MUMS-C-M-09 CausalDriftWatcher"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-09-08"
+    primary_crew: "MUMS-C-M-09 CausalBacktestIntegrator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-09-09"
+    primary_crew: "MUMS-C-M-09 CausalReportDrafter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-C-01", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-09-10"
+    primary_crew: "MUMS-C-M-09 CausalKnowledgeLinker"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-09-11"
+    primary_crew: "MUMS-C-M-09 CausalFailureInvestigator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-C-05", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-06", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-C-02", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-10-01"
+    primary_crew: "MUMS-C-M-10 GovernancePolicyOwner"
+    role: "gatekeeper"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-10-02"
+    primary_crew: "MUMS-C-M-10 RetentionPolicyOwner"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-10-03"
+    primary_crew: "MUMS-C-M-10 SchemaRegistryOwner"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-10-04"
+    primary_crew: "MUMS-C-M-10 StorageBudgetOwner"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-10-05"
+    primary_crew: "MUMS-C-M-10 BackupDRCoordinator"
+    role: "gatekeeper"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-10-06"
+    primary_crew: "MUMS-C-M-10 ComplianceDataAuditor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-09", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-10-07"
+    primary_crew: "MUMS-C-M-10 EncryptionKeyCustodian"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-10-08"
+    primary_crew: "MUMS-C-M-10 AccessMatrixOwner"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-10-09"
+    primary_crew: "MUMS-C-M-10 AuditExportOwner"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-10-10"
+    primary_crew: "MUMS-C-M-10 DataLineageCartographer"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-F-09", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-05", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-10-11"
+    primary_crew: "MUMS-C-M-10 DataReportDrafter"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "reporter_handoff"}
+      - {crew: "MUMS-C-M-12", priority: 2, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-11-01"
+    primary_crew: "MUMS-C-M-11 MatrixRoomCurator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-11-02"
+    primary_crew: "MUMS-C-M-11 MatrixMessageOperator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-11-03"
+    primary_crew: "MUMS-C-M-11 SpherionGalaxyPublisher"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-11-04"
+    primary_crew: "MUMS-C-M-11 ReportDigestBuilder"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-11-05"
+    primary_crew: "MUMS-C-M-11 AlertDispatcher"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-11-06"
+    primary_crew: "MUMS-C-M-11 StatusHeartbeatOperator"
+    role: "heartbeat"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-11-07"
+    primary_crew: "MUMS-C-M-11 IncidentCommsLead"
+    role: "gatekeeper"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-11-08"
+    primary_crew: "MUMS-C-M-11 DailyBriefingAuthor"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-11-09"
+    primary_crew: "MUMS-C-M-11 WeeklyStrategyDigestAuthor"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-11-10"
+    primary_crew: "MUMS-C-M-11 CrisisBriefingAuthor"
+    role: "reporter"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "reporter_handoff"}
+
+  - agent_id: "MUMS-A-M-11-11"
+    primary_crew: "MUMS-C-M-11 HumanEscalationOperator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-12", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-12-01"
+    primary_crew: "MUMS-C-M-12 HermesScheduleCurator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-12-02"
+    primary_crew: "MUMS-C-M-12 HermesTriggerCurator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-12-03"
+    primary_crew: "MUMS-C-M-12 HermesSkillSheetOwner"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-12-04"
+    primary_crew: "MUMS-C-M-12 HermesPlanTaskLauncher"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-12-05"
+    primary_crew: "MUMS-C-M-12 HermesStateInspector"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-12-06"
+    primary_crew: "MUMS-C-M-12 HermesKillSwitchReceiver"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-12-07"
+    primary_crew: "MUMS-C-M-12 HermesEscalationRouter"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-12-08"
+    primary_crew: "MUMS-C-M-12 HermesResumeOperator"
+    role: "owner"
+    xcrews:
+      []
+
+  - agent_id: "MUMS-A-M-12-09"
+    primary_crew: "MUMS-C-M-12 HermesReportIngestor"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-12-10"
+    primary_crew: "MUMS-C-M-12 HermesDriftWatchdog"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+  - agent_id: "MUMS-A-M-12-11"
+    primary_crew: "MUMS-C-M-12 HermesEscalationOperator"
+    role: "worker"
+    xcrews:
+      - {crew: "MUMS-C-M-11", priority: 1, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-04", priority: 2, reason: "worker_handoff"}
+      - {crew: "MUMS-C-M-01", priority: 3, reason: "worker_handoff"}
+
+# Total activation slots: 758
+# Validator MUST reject any agent with xcrews count > 3
+# Validator MUST reject if total > 963

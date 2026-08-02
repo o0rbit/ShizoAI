@@ -1,0 +1,584 @@
+{
+  "started_at": "2026-07-11T01:34:15.026933+00:00",
+  "finished_at": "2026-07-11T01:34:15.041881+00:00",
+  "dry_run": false,
+  "v1_crews_found": 11,
+  "v1_agents_found": 31,
+  "crews_migrated": 10,
+  "crews_partial": 0,
+  "crews_skipped": 1,
+  "agents_migrated": 30,
+  "agents_split": 0,
+  "agents_added": 0,
+  "agents_skipped": 0,
+  "agents_rejected": 0,
+  "invariants": {
+    "crews_v1_count": {
+      "expected": 11,
+      "actual": 11,
+      "status": "PASS"
+    },
+    "agents_v1_count": {
+      "expected": "~53",
+      "actual": 31,
+      "status": "INFO"
+    },
+    "agents_migrated": {
+      "actual": 30,
+      "status": "INFO"
+    },
+    "agents_split": {
+      "actual": 0,
+      "status": "PASS"
+    },
+    "agents_rejected": {
+      "actual": 0,
+      "status": "PASS"
+    },
+    "kbs_v1_preserved": {
+      "expected": 9,
+      "actual": 9,
+      "status": "PASS"
+    }
+  },
+  "kbs_v1_found": 9,
+  "kbs_v1_mapped": 9,
+  "kbs_mums_added": 10,
+  "crew_mappings": [
+    {
+      "v1_crew": "akel_forecast_crew",
+      "v1_agents_count": 3,
+      "mums_crew": "AkelForecast",
+      "mums_crew_id": "MUMS-C-C-05",
+      "agent_mappings": [
+        {
+          "v1_name": "ForecastDirector",
+          "v1_role": "gatekeeper",
+          "mums_agent_id": "MUMS-A-C-05-01",
+          "mums_crew_id": "MUMS-C-C-05",
+          "mums_role": "gatekeeper",
+          "model_tier": "heavy",
+          "bundles": [
+            "B03_akel_forecast",
+            "B02_quant_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "ModelRegistryCurator",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-C-05-02",
+          "mums_crew_id": "MUMS-C-C-05",
+          "mums_role": "worker",
+          "model_tier": "standard",
+          "bundles": [
+            "B03_akel_forecast",
+            "B02_quant_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "ForecastQualityAuditor",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-C-05-03",
+          "mums_crew_id": "MUMS-C-C-05",
+          "mums_role": "worker",
+          "model_tier": "standard",
+          "bundles": [
+            "B03_akel_forecast",
+            "B02_quant_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    },
+    {
+      "v1_crew": "compliance_security_crew",
+      "v1_agents_count": 3,
+      "mums_crew": "ComplianceSecurity",
+      "mums_crew_id": "MUMS-C-M-02",
+      "agent_mappings": [
+        {
+          "v1_name": "CSO",
+          "v1_role": "gatekeeper",
+          "mums_agent_id": "MUMS-A-M-02-01",
+          "mums_crew_id": "MUMS-C-M-02",
+          "mums_role": "gatekeeper",
+          "model_tier": "heavy",
+          "bundles": [
+            "B09_compliance_security",
+            "B06_memory_write"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "AuditChainSigner",
+          "v1_role": "owner",
+          "mums_agent_id": "MUMS-A-M-02-02",
+          "mums_crew_id": "MUMS-C-M-02",
+          "mums_role": "owner",
+          "model_tier": "heavy",
+          "bundles": [
+            "B09_compliance_security",
+            "B06_memory_write"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "ComplianceReporter",
+          "v1_role": "reporter",
+          "mums_agent_id": "MUMS-A-M-02-03",
+          "mums_crew_id": "MUMS-C-M-02",
+          "mums_role": "reporter",
+          "model_tier": "standard",
+          "bundles": [
+            "B09_compliance_security",
+            "B06_memory_write"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    },
+    {
+      "v1_crew": "crypto_research_crew",
+      "v1_agents_count": 4,
+      "mums_crew": "CryptoResearch",
+      "mums_crew_id": "MUMS-C-F-04",
+      "agent_mappings": [
+        {
+          "v1_name": "OnchainFlowScout",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-F-04-01",
+          "mums_crew_id": "MUMS-C-F-04",
+          "mums_role": "worker",
+          "model_tier": "light",
+          "bundles": [
+            "B00_market_read",
+            "B01_sentiment_read",
+            "B03_akel_forecast"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "TokenomicsReader",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-F-04-02",
+          "mums_crew_id": "MUMS-C-F-04",
+          "mums_role": "worker",
+          "model_tier": "light",
+          "bundles": [
+            "B00_market_read",
+            "B01_sentiment_read",
+            "B03_akel_forecast"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "ProtocolFundamentals",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-F-04-03",
+          "mums_crew_id": "MUMS-C-F-04",
+          "mums_role": "worker",
+          "model_tier": "light",
+          "bundles": [
+            "B00_market_read",
+            "B01_sentiment_read",
+            "B03_akel_forecast"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "SectorHeatmapBuilder",
+          "v1_role": "reporter",
+          "mums_agent_id": "MUMS-A-F-04-04",
+          "mums_crew_id": "MUMS-C-F-04",
+          "mums_role": "reporter",
+          "model_tier": "standard",
+          "bundles": [
+            "B00_market_read",
+            "B01_sentiment_read",
+            "B03_akel_forecast"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    },
+    {
+      "v1_crew": "execution_desk_crew",
+      "v1_agents_count": 3,
+      "mums_crew": "ExecutionDesk",
+      "mums_crew_id": "MUMS-C-M-06",
+      "agent_mappings": [
+        {
+          "v1_name": "LiveOrderRouter",
+          "v1_role": "owner",
+          "mums_agent_id": "MUMS-A-M-06-01",
+          "mums_crew_id": "MUMS-C-M-06",
+          "mums_role": "owner",
+          "model_tier": "heavy",
+          "bundles": [
+            "B07_execution_live"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "BrokerOrderOperator",
+          "v1_role": "owner",
+          "mums_agent_id": "MUMS-A-M-06-02",
+          "mums_crew_id": "MUMS-C-M-06",
+          "mums_role": "owner",
+          "model_tier": "heavy",
+          "bundles": [
+            "B07_execution_live"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "ExecutionLatencyMonitor",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-M-06-03",
+          "mums_crew_id": "MUMS-C-M-06",
+          "mums_role": "worker",
+          "model_tier": "standard",
+          "bundles": [
+            "B07_execution_live"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    },
+    {
+      "v1_crew": "forex_macro_research_crew",
+      "v1_agents_count": 2,
+      "mums_crew": "ForexMacroResearch",
+      "mums_crew_id": "MUMS-C-F-05",
+      "agent_mappings": [
+        {
+          "v1_name": "RatesCurveReader",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-F-05-01",
+          "mums_crew_id": "MUMS-C-F-05",
+          "mums_role": "worker",
+          "model_tier": "light",
+          "bundles": [
+            "B00_market_read",
+            "B01_sentiment_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "MacroCalendarCurator",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-F-05-02",
+          "mums_crew_id": "MUMS-C-F-05",
+          "mums_role": "worker",
+          "model_tier": "light",
+          "bundles": [
+            "B00_market_read",
+            "B01_sentiment_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    },
+    {
+      "v1_crew": "journal_audit_crew",
+      "v1_agents_count": 3,
+      "mums_crew": "JournalAudit",
+      "mums_crew_id": "MUMS-C-M-04",
+      "agent_mappings": [
+        {
+          "v1_name": "AuditChainSigner",
+          "v1_role": "owner",
+          "mums_agent_id": "MUMS-A-M-04-01",
+          "mums_crew_id": "MUMS-C-M-04",
+          "mums_role": "owner",
+          "model_tier": "heavy",
+          "bundles": [
+            "B06_memory_write",
+            "B10_cockpit_comm"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "ColdStorageCurator",
+          "v1_role": "owner",
+          "mums_agent_id": "MUMS-A-M-04-02",
+          "mums_crew_id": "MUMS-C-M-04",
+          "mums_role": "owner",
+          "model_tier": "heavy",
+          "bundles": [
+            "B06_memory_write",
+            "B10_cockpit_comm"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "AuditReportDrafter",
+          "v1_role": "reporter",
+          "mums_agent_id": "MUMS-A-M-04-03",
+          "mums_crew_id": "MUMS-C-M-04",
+          "mums_role": "reporter",
+          "model_tier": "standard",
+          "bundles": [
+            "B06_memory_write",
+            "B10_cockpit_comm"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    },
+    {
+      "v1_crew": "macro_research_crew",
+      "v1_agents_count": 1,
+      "mums_crew": null,
+      "mums_crew_id": null,
+      "agent_mappings": [],
+      "status": "skipped",
+      "reason": "no v1\u2192mums mapping"
+    },
+    {
+      "v1_crew": "risk_portfolio_crew",
+      "v1_agents_count": 3,
+      "mums_crew": "RiskPortfolio",
+      "mums_crew_id": "MUMS-C-M-01",
+      "agent_mappings": [
+        {
+          "v1_name": "CRO",
+          "v1_role": "gatekeeper",
+          "mums_agent_id": "MUMS-A-M-01-01",
+          "mums_crew_id": "MUMS-C-M-01",
+          "mums_role": "gatekeeper",
+          "model_tier": "heavy",
+          "bundles": [
+            "B08_risk_veto",
+            "B09_compliance_security",
+            "B02_quant_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "PortfolioRiskStateCurator",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-M-01-02",
+          "mums_crew_id": "MUMS-C-M-01",
+          "mums_role": "worker",
+          "model_tier": "standard",
+          "bundles": [
+            "B08_risk_veto",
+            "B09_compliance_security",
+            "B02_quant_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "RiskReportDrafter",
+          "v1_role": "reporter",
+          "mums_agent_id": "MUMS-A-M-01-03",
+          "mums_crew_id": "MUMS-C-M-01",
+          "mums_role": "reporter",
+          "model_tier": "standard",
+          "bundles": [
+            "B08_risk_veto",
+            "B09_compliance_security",
+            "B02_quant_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    },
+    {
+      "v1_crew": "strategy_backtest_crew",
+      "v1_agents_count": 2,
+      "mums_crew": "StrategyBacktest",
+      "mums_crew_id": "MUMS-C-C-04",
+      "agent_mappings": [
+        {
+          "v1_name": "BacktestDesigner",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-C-04-01",
+          "mums_crew_id": "MUMS-C-C-04",
+          "mums_role": "worker",
+          "model_tier": "standard",
+          "bundles": [
+            "B04_backtest_paper",
+            "B03_akel_forecast"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "WalkForwardValidator",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-C-04-02",
+          "mums_crew_id": "MUMS-C-C-04",
+          "mums_role": "worker",
+          "model_tier": "standard",
+          "bundles": [
+            "B04_backtest_paper",
+            "B03_akel_forecast"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    },
+    {
+      "v1_crew": "technical_charting_crew",
+      "v1_agents_count": 2,
+      "mums_crew": "TechnicalCharting",
+      "mums_crew_id": "MUMS-C-F-03",
+      "agent_mappings": [
+        {
+          "v1_name": "IndicatorCalculator",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-F-03-01",
+          "mums_crew_id": "MUMS-C-F-03",
+          "mums_role": "worker",
+          "model_tier": "light",
+          "bundles": [
+            "B00_market_read",
+            "B02_quant_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "RegimeDetector",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-F-03-02",
+          "mums_crew_id": "MUMS-C-F-03",
+          "mums_role": "worker",
+          "model_tier": "light",
+          "bundles": [
+            "B00_market_read",
+            "B02_quant_read"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    },
+    {
+      "v1_crew": "tradedesk_orchestrator_crew",
+      "v1_agents_count": 5,
+      "mums_crew": "TradeDeskOrchestrator",
+      "mums_crew_id": "MUMS-C-C-01",
+      "agent_mappings": [
+        {
+          "v1_name": "PolicyGatekeeper",
+          "v1_role": "gatekeeper",
+          "mums_agent_id": "MUMS-A-C-01-01",
+          "mums_crew_id": "MUMS-C-C-01",
+          "mums_role": "gatekeeper",
+          "model_tier": "heavy",
+          "bundles": [
+            "B04_backtest_paper",
+            "B08_risk_veto",
+            "B09_compliance_security",
+            "B10_cockpit_comm"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "ForecastDirector",
+          "v1_role": "gatekeeper",
+          "mums_agent_id": "MUMS-A-C-01-02",
+          "mums_crew_id": "MUMS-C-C-01",
+          "mums_role": "gatekeeper",
+          "model_tier": "heavy",
+          "bundles": [
+            "B04_backtest_paper",
+            "B08_risk_veto",
+            "B09_compliance_security",
+            "B10_cockpit_comm"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "HeadOfExecution",
+          "v1_role": "gatekeeper",
+          "mums_agent_id": "MUMS-A-C-01-03",
+          "mums_crew_id": "MUMS-C-C-01",
+          "mums_role": "gatekeeper",
+          "model_tier": "heavy",
+          "bundles": [
+            "B04_backtest_paper",
+            "B08_risk_veto",
+            "B09_compliance_security",
+            "B10_cockpit_comm"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "TradeIntentsRouter",
+          "v1_role": "worker",
+          "mums_agent_id": "MUMS-A-C-01-04",
+          "mums_crew_id": "MUMS-C-C-01",
+          "mums_role": "worker",
+          "model_tier": "standard",
+          "bundles": [
+            "B04_backtest_paper",
+            "B08_risk_veto",
+            "B09_compliance_security",
+            "B10_cockpit_comm"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        },
+        {
+          "v1_name": "HeartbeatOperator",
+          "v1_role": "heartbeat",
+          "mums_agent_id": "MUMS-A-C-01-05",
+          "mums_crew_id": "MUMS-C-C-01",
+          "mums_role": "heartbeat",
+          "model_tier": "light",
+          "bundles": [
+            "B04_backtest_paper",
+            "B08_risk_veto",
+            "B09_compliance_security",
+            "B10_cockpit_comm"
+          ],
+          "migration_status": "migrated",
+          "notes": []
+        }
+      ],
+      "status": "migrated"
+    }
+  ],
+  "agent_mappings": [],
+  "notes": []
+}

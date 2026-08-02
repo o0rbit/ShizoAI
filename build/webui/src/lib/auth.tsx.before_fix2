@@ -1,0 +1,125 @@
+/**
+ * AuthContext for ShizoAI React UI
+ */
+
+'use client';
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+
+import { apiGet, apiPost, ApiError } from './api';
+
+export interface AuthUser {
+  id: string;
+  username: string;
+  email: string;
+  is_admin: boolean;
+}
+
+export interface AuthState {
+  user: AuthUser | null;
+  loading: boolean;
+  error: string | null;
+  devMode: boolean;
+}
+
+interface AuthContextValue extends AuthState {
+  login: (username: string, password: string) => Promise<void>;
+  oidcStart: () => Promise<string>;
+  loginWithOidc: () => void;
+  logout: () => Promise<void>;
+  refresh: () => Promise<void>;
+  clearError: () => void;
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+const TOKEN_KEY = 'shizoai.bearer';
+
+function getStoredToken(): string | null {
+  if (typeof window === 'undefined') return null;
+  return window.localStorage.getItem(TOKEN_KEY);
+}
+
+function setStoredToken(t: string | null): void {
+  if (typeof window === 'undefined') return;
+  if (t === null) window.localStorage.removeItem(TOKEN_KEY);
+  else window.localStorage.setItem(TOKEN_KEY, t);
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<AuthState>({
+    user: null,
+    loading: true,
+    error: null,
+    devMode: false,
+  });
+
+  const login = useCallback(async (username: string, password: string) => {
+    setState(s => ({ ...s, loading: true, error: null }));
+    try {
+      const res = await apiPost<{ token: string }>('/api/auth/login', { username, password });
+      setStoredToken(res.token);
+      await refresh();
+    } catch (e: any) {
+      setState(s => ({ ...s, loading: false, error: e.message || 'Login failed' }));
+      throw e;
+    }
+  }, []);
+
+  const loginWithOidc = useCallback(() => {
+    window.location.href = '/api/auth/oidc/start';
+  }, []);
+
+  const oidcStart = useCallback(async (): Promise<string> => {
+    const res = await apiGet<{ url: string }>('/api/auth/oidc/start');
+    return res.url;
+  }, []);
+
+  const logout = useCallback(async () => {
+    setStoredToken(null);
+    setState(s => ({ ...s, user: null, loading: false }));
+  }, []);
+
+  const refresh = useCallback(async () => {
+    const token = getStoredToken();
+    if (!token) {
+      setState(s => ({ ...s, loading: false }));
+      return;
+    }
+    try {
+      const user = await apiGet<AuthUser>('/api/auth/me');
+      setState(s => ({ ...s, user, loading: false, error: null }));
+    } catch (e: any) {
+      setStoredToken(null);
+      setState(s => ({ ...s, user: null, loading: false }));
+    }
+  }, []);
+
+  const clearError = useCallback(() => {
+    setState(s => ({ ...s, error: null }));
+  }, []);
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  return (
+    <AuthContext.Provider value={{ ...state, login, oidcStart, loginWithOidc, logout, refresh, clearError }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+  return ctx;
+}

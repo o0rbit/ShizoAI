@@ -1,0 +1,125 @@
+{
+  "phases": "all",
+  "results": [
+    {
+      "test_id": "T-8.1",
+      "name": "All 50 KBs have valid YAML frontmatter",
+      "status": "PASS",
+      "detail": "50 KBs found, 0 missing fields"
+    },
+    {
+      "test_id": "T-8.2a",
+      "name": "Every domain KB on disk appears in matrix",
+      "status": "PASS",
+      "detail": "0 domain KBs missing from matrix (skill KBs are intentionally excluded)"
+    },
+    {
+      "test_id": "T-8.2b",
+      "name": "Every KB in matrix exists on disk",
+      "status": "WARN",
+      "detail": "9 KBs in matrix missing from disk"
+    },
+    {
+      "test_id": "T-8.2c",
+      "name": "Matrix covers all 321 agents",
+      "status": "PASS",
+      "detail": "matrix has 321 agents (target: 321)"
+    },
+    {
+      "test_id": "T-8.3",
+      "name": "Every KB has version field",
+      "status": "PASS",
+      "detail": "0 KBs without version"
+    },
+    {
+      "test_id": "T-9.1a",
+      "name": "agents_count = 321",
+      "status": "PASS",
+      "detail": "got 321"
+    },
+    {
+      "test_id": "T-9.1b",
+      "name": "crews_count = 27",
+      "status": "PASS",
+      "detail": "got 27 crew files"
+    },
+    {
+      "test_id": "T-9.1c",
+      "name": "tier_distribution = 81/108/132",
+      "status": "PASS",
+      "detail": "got F=81, C=108, M=132"
+    },
+    {
+      "test_id": "T-9.2a",
+      "name": "No agent has > 3 cross-crew activations",
+      "status": "PASS",
+      "detail": "0 violations"
+    },
+    {
+      "test_id": "T-9.2b",
+      "name": "Total activation slots \u2264 963",
+      "status": "PASS",
+      "detail": "758 slots used (cap 963)"
+    },
+    {
+      "test_id": "T-9.3a",
+      "name": "R4 only on B07/B08",
+      "status": "PASS",
+      "detail": "R4 in: ['only B07/B08 \u2713']"
+    },
+    {
+      "test_id": "T-9.3b",
+      "name": "R5 only on B11_swarm_admin",
+      "status": "PASS",
+      "detail": "R5 in: ['only B11 \u2713']"
+    },
+    {
+      "test_id": "T-10.1",
+      "name": "Circuit breaker config exists for MCP down",
+      "status": "PASS",
+      "detail": "4 triggers configured"
+    },
+    {
+      "test_id": "T-10.2",
+      "name": "Audit redaction KB exists (fallback for Spherion down)",
+      "status": "PASS",
+      "detail": "path: /workspace/user0/o0rb.code/addons/agent/shizoai-react/assets/knowledge/mums/audit_redaction_kb.md"
+    },
+    {
+      "test_id": "T-10.3",
+      "name": "Incident room template documented",
+      "status": "PASS",
+      "detail": "template: !mums-incident-{date} (found in MUMS_OPERATOR_PERSONAS.yaml)"
+    },
+    {
+      "test_id": "T-10.4",
+      "name": "Model tier policy KB documents downgrade rules",
+      "status": "PASS",
+      "detail": "model_tier_policy_kb.md"
+    },
+    {
+      "test_id": "T-10.5",
+      "name": "Audit chain retry logic documented",
+      "status": "PASS",
+      "detail": "found retry/backoff in MUMS_HERMES_SKILL_SHEETS.md"
+    },
+    {
+      "test_id": "T-10.6",
+      "name": "All schedules have explicit timezone",
+      "status": "PASS",
+      "detail": "timezones: {'Europe/Berlin'}"
+    },
+    {
+      "test_id": "T-10.7",
+      "name": "Persona transitions have cooldown policy",
+      "status": "PASS",
+      "detail": "5 transitions defined"
+    }
+  ],
+  "summary": {
+    "pass": 18,
+    "warn": 1,
+    "fail": 0,
+    "total": 19
+  }
+}

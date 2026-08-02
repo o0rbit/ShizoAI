@@ -1,180 +1,412 @@
-# CrewAI Studio
+<p align="center">
+  <img src="build/img/shizoai-logo.png" alt="ShizoAI" width="220" />
+</p>
 
-Welcome to CrewAI Studio! This application provides a user-friendly interface written in Streamlit for interacting with CrewAI, suitable even for those who don't want to write any code. Follow the steps below to install and run the application using Docker/docker-compose or Conda/venv.
+<h1 align="center">ShizoAI</h1>
+
+<p align="center">
+  <strong>Visual AI Agent Studio + MCP/API Gateway for building, organizing, running, and integrating multi-agent workflows.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/o0rbit/ShizoAI">GitHub</a>
+  ·
+  <a href="#features">Features</a>
+  ·
+  <a href="#architecture">Architecture</a>
+  ·
+  <a href="#quick-start">Quick Start</a>
+  ·
+  <a href="#project-layout">Project Layout</a>
+</p>
+
+---
+
+## What is ShizoAI?
+
+**ShizoAI** is a refork and heavily extended agent studio based on the original CrewAI Studio idea. It combines a **native React UI** with a FastAPI/MCP gateway in a **single container**, so you can design, categorize, run, monitor, import/export, and expose AI-agent workflows from one system.
+
+ShizoAI focuses on practical local/self-hosted agent orchestration:
+
+- Build **Crews**, **Agents**, **Tasks**, **Tools**, and **Knowledge Sources** visually.
+- Organize Templates, Crews, Agents, and Tasks with a shared category system.
+- Convert live Crews into reusable Templates and import full Template snapshots back into live entities.
+- Run Crews from the UI and inspect results, status, and usage metrics.
+- Expose MCP and OpenAI-compatible API endpoints for external tools.
+- Connect local and remote LLM providers, including Ollama, OpenAI-compatible APIs, OpenRouter, Groq, Google, DeepSeek, vLLM, Unsloth, and more.
+- Production-grade auth: native username+password (bcrypt) **and** OIDC via Authentik.
+
+> ShizoAI keeps upstream `crewai` / `crewai_tools` package imports intact where required, while the user-facing system, UI, gateway, and deployment are branded as **ShizoAI** / **Shizopi**.
+
+### Architecture (post-Phase-7)
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│  shizoai container (single, multi-stage build)                   │
+│                                                                  │
+│   ┌────────────┐    ┌──────────────────────────────────────┐    │
+│   │ Next.js UI │ ◄──┤   FastAPI Gateway (uvicorn :8080)     │    │
+│   │ (static    │    │   ├─ /api/auth/*    (BetterAuth+OIDC)│    │
+│   │  export)   │    │   ├─ /api/v1/*      (REST API)       │    │
+│   │            │    │   ├─ /mcp, /sse     (MCP gateway)    │    │
+│   │  served as │    │   ├─ /_next/static  (StaticFiles)    │    │
+│   │  /         │    │   ├─ /metrics       (Prometheus)     │    │
+│   │            │    │   └─ /{anything}    (SPA fallback)    │    │
+│   └────────────┘    └──────────────────────────────────────┘    │
+└─────────┬────────────────────────────────────┬───────────────────┘
+          │                                    │
+          ▼                                    ▼
+   ┌─────────────────┐                ┌──────────────────┐
+   │ shizoai-db      │                │ shizoai-redis    │
+   │ (postgres 16)   │                │ (redis 7-alpine) │
+   └─────────────────┘                └──────────────────┘
+```
+
+**Deployment:** `docker compose up shizoai-db shizoai-redis shizoai` — that's it. The single `shizoai` container serves UI + API on port 8080.
+
+---
 
 ## Features
 
-- **Multi-platform support**: Works on Windows, Linux and MacOS.
-- **No coding required**: User-friendly interface for interacting with CrewAI.
-- **Conda and virtual environment support**: Choose between Conda and a Python virtual environment for installation.
-- **Results history**: You can view previous results.
-- **Knowledge sources**: You can add knowledge sources for your crews
-- **CrewAI tools** You can use crewai tools to interact with real world. ~~Crewai studio uses a forked version of crewai-tools with some bugfixes and enhancements (https://github.com/strnad/crewAI-tools)~~ (bugfixes already merged to crewai-tools)
-- **Custom Tools** Custom tools for calling APIs, writing files, enhanced code interpreter, enhanced web scraper... More will be added soon
-- **LLM providers supported**: Currently OpenAI, Groq, Anthropic, ollama, Grok and LM Studio backends are supported. OpenAI key is probably still needed for embeddings in many tools. Don't forget to load an embedding model when using LM Studio.
-- **Single Page app export**: Feature to export crew as simple single page streamlit app.
-- **Threaded crew run**: Crews can run in background and can be stopped.
+### Visual Agent Studio
 
-## Support CrewAI Studio
+- **Native React UI** (Next.js 14, TypeScript, TailwindCSS-style classnames).
+- Single-page app with client-side routing and 17 entity pages:
+  - Crews, Agents, Tasks, Tools, Knowledge, Templates
+  - Results, LLM Providers, Env Vars
+  - Scheduler, Kanban, Graph, Monitoring, Kickoff, Import/Export
+  - Settings, Users, Login
+- Compact UI layout with clean dropdowns, inline actions, and no noisy internal IDs in labels.
+- Dark/light theme via system preference.
+- Static export (`output: 'export'`) — no Node runtime needed in the container.
 
-Your support helps fund the development and growth of our project. Every contribution is greatly appreciated!
+### Shared Category System
 
-### Donate with Bitcoin
-bc1qgsn45g02wran4lph5gsyqtk0k7t98zsg6qur0y
+ShizoAI uses one shared category registry for:
 
-### Sponsor via GitHub
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-ff69b4?style=for-the-badge&logo=github)](https://github.com/sponsors/strnad)
+- Templates
+- Crews
+- Agents
+- Tasks
 
+This makes it easy to structure whole workflows by topic, project, customer, environment, or purpose.
 
-## Screenshots
+### Template Engine
 
-<img src="https://raw.githubusercontent.com/strnad/CrewAI-Studio/main/img/ss1.png" alt="crews definition" style="width:50%;"/><img src="https://raw.githubusercontent.com/strnad/CrewAI-Studio/main/img/ss2.png" alt="kickoff" style="width:50%;"/>
-<img src="https://raw.githubusercontent.com/strnad/CrewAI-Studio/main/img/ss3.png" alt="kickoff" style="width:50%;"/><img src="https://raw.githubusercontent.com/strnad/CrewAI-Studio/main/img/ss4.png" alt="kickoff" style="width:50%;"/>
-<img src="https://raw.githubusercontent.com/strnad/CrewAI-Studio/main/img/ss5.png" alt="kickoff" style="width:50%;"/><img src="https://raw.githubusercontent.com/strnad/CrewAI-Studio/main/img/ss6.png" alt="kickoff" style="width:50%;"/>
+Templates are full workflow snapshots, not just metadata.
 
-## Installation
+A template can preserve:
 
-### Using Virtual Environment
+- Crew definition
+- Agents
+- Tasks
+- Tools
+- Knowledge Sources
+- Category assignment
+- Context and agent/task relationships
 
-**For Virtual Environment**: Ensure you have Python installed. If you dont have python instaled, you can simply use the conda installer.
+ShizoAI supports moving live Crews to Templates and importing Templates back into live editable entities.
 
-#### On Linux or MacOS
+### Kanban + Graph Views
 
-1. **Clone the repository (or use downloaded ZIP file)**:
+- Kanban/status dashboard for workflow visibility.
+- Aggregate status metrics for Backlog, To Do, In Progress, Review, and Done.
+- Graph visualization for Crew/Agent/Task relationships.
+- Category and Crew filters for focused views.
 
-   ```bash
-   git clone https://github.com/strnad/CrewAI-Studio.git
-   cd CrewAI-Studio
-   ```
+### LLM Provider Management
 
-2. **Run the installation script**:
+Provider page for configuring and discovering models across multiple backends.
 
-   ```bash
-   ./install_venv.sh
-   ```
+Supported/provider-aware integrations include:
 
-3. **Run the application**:
-   ```bash
-   ./run_venv.sh
-   ```
+- Ollama
+- Ollama Cloud-style model separation
+- OpenAI / OpenAI-compatible APIs
+- OpenRouter
+- Groq
+- Google AI Studio / Gemini
+- Vertex-style Gemini routing
+- DeepSeek
+- vLLM
+- Unsloth
+- Cursor-compatible APIs
+- Custom/local providers through environment configuration
 
-#### On Windows
+OAuth-oriented provider support is being developed where public provider flows make sense. API-key based providers remain supported.
 
-1. **Clone the repository (or use downloaded ZIP file)**:
+### MCP + API Gateway
 
-   ```powershell
-   git clone https://github.com/strnad/CrewAI-Studio.git
-   cd CrewAI-Studio
-   ```
+ShizoAI includes a FastAPI gateway, internally called **Shizopi**, exposing:
 
-2. **Run the Conda installation script**:
+- Health/readiness endpoints
+- MCP routes
+- SSE MCP support
+- OpenAI-compatible `/v1/models` and `/v1/chat/completions` style endpoints
+- CRUD-style endpoints for Crews, Agents, Tasks, Tools, Knowledge, Templates, Results, and Kickoff operations
 
-   ```powershell
-   ./install_venv.bat
-   ```
+Default ports:
 
-3. **Run the application**:
-   ```powershell
-   ./run_venv.bat
-   ```
+- `3000` — ShizoAI Streamlit UI
+- `8080` — Shizopi API/MCP gateway
 
-### Using Conda
+### Built-in Seeding and Imports
 
-Conda will be installed locally in the project folder. No need for a pre-existing Conda installation.
+On startup, ShizoAI can seed/import builtin templates and external CrewAI-style examples from cloned resource repositories.
 
-#### On Linux
+The Docker image currently pulls selected upstream resource repositories into:
 
-1. **Clone the repository (or use downloaded ZIP file)**:
-
-   ```bash
-   git clone https://github.com/strnad/CrewAI-Studio.git
-   cd CrewAI-Studio
-   ```
-
-2. **Run the Conda installation script**:
-
-   ```bash
-   ./install_conda.sh
-   ```
-
-3. **Run the application**:
-   ```bash
-   ./run_conda.sh
-   ```
-
-#### On Windows
-
-1. **Clone the repository (or use downloaded ZIP file)**:
-
-   ```powershell
-   git clone https://github.com/strnad/CrewAI-Studio.git
-   cd CrewAI-Studio
-   ```
-
-2. **Run the Conda installation script**:
-
-   ```powershell
-   ./install_conda.bat
-   ```
-
-3. **Run the application**:
-   ```powershell
-   ./run_conda.bat
-   ```
-
-### One-Click Deployment
-
-[![Deploy to RepoCloud](https://d16t0pc4846x52.cloudfront.net/deploylobe.svg)](https://repocloud.io/details/?app_id=318)
-
-## Running with Docker Compose
-
-To quickly set up and run CrewAI-Studio using Docker Compose, follow these steps:
-
-### Prerequisites
-
-- Ensure [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/) are installed on your system.
-
-### Steps
-
-1. Clone the repository:
-```
-git clone https://github.com/strnad/CrewAI-Studio.git
-cd CrewAI-Studio
+```text
+/ShizoAI-Studio/awesome-resources/
 ```
 
-2. Create a .env file for configuration.  Edit for your own configuration:
-```
-cp .env_example .env
+---
+
+## Architecture
+
+ShizoAI has two runtime trees inside the container:
+
+```text
+/ShizoAI-Studio/app/   # Streamlit UI
+/ShizoAI-Studio/api/   # FastAPI / MCP / gateway / startup
 ```
 
-3. Start the application with Docker Compose:
-```
-docker-compose up --build
+The source overlay is intentionally split:
+
+```text
+build/app/           # UI-only source files
+build/api/           # API/gateway-only source files
+build/shared/        # shared models, DB helpers, provider helpers
+build/img/           # static UI assets
+build/requirements.txt
 ```
 
-4. Access the application: http://localhost:8501
+The Dockerfile overlays these into the cloned upstream project:
+
+```Dockerfile
+COPY build/app/ /ShizoAI-Studio/app/
+COPY build/api/ /ShizoAI-Studio/api/
+COPY build/shared/ /ShizoAI-Studio/app/
+COPY build/shared/ /ShizoAI-Studio/api/
+COPY build/img/ /ShizoAI-Studio/app/img/
+COPY build/img/ /ShizoAI-Studio/api/img/
+```
+
+`build/shared/` exists because several modules are genuinely needed by both UI and API, for example:
+
+- entity models: `my_agent.py`, `my_task.py`, `my_crew.py`
+- database/session helpers: `db_utils.py`, `session_manager.py`, `category_utils.py`
+- provider helpers: `llm_providers.py`, `oauth_*`, `codex_oauth_adapter.py`
+- template logic: `template_engine.py`
+- translations: `i18n.py` and `i18n/*.json`
+
+---
+
+## Quick Start
+
+### 1. Clone
+
+```bash
+git clone https://github.com/o0rbit/ShizoAI.git
+cd ShizoAI
+```
+
+### 2. Build Docker Image
+
+```bash
+docker build -f build/Dockerfile -t shizoai:latest .
+```
+
+### 3. Run
+
+A minimal standalone run looks like this:
+
+```bash
+docker run --rm -it \
+  -p 3000:3000 \
+  -p 8080:8080 \
+  --name shizoai \
+  shizoai:latest
+```
+
+Then open:
+
+- UI: <http://localhost:3000>
+- API health: <http://localhost:8080/health>
+
+> In production or in the o0rb mesh, ShizoAI is usually run with PostgreSQL and service aliases. Internal container traffic should use Docker aliases, not host ports.
+
+---
 
 ## Configuration
 
-Before running the application, ensure you update the `.env` file with your API keys and other necessary configurations. An example `.env` file is provided for reference.
+Configuration and runtime assets are copied into the image from:
 
-## Troubleshooting
-In case of problems:
-- Delete the `venv/miniconda` folder and reinstall `crewai-studio`.
-- Rename `crewai.db` (it contains your crews but sometimes new versions can break compatibility).
-- Raise an issue and I will help you.
+```text
+assets/config.toml
+assets/config.json
+assets/crews/
+```
 
-## Video tutorial
-Video tutorial on CrewAI Studio made by Josh Poco
+The Dockerfile places them under:
 
-[![FREE CrewAI Studio GUI EASY AI Agent Creation!🤖 Open Source AI Agent Orchestration Self Hosted](https://img.youtube.com/vi/3Uxdggt88pY/hqdefault.jpg)](https://www.youtube.com/watch?v=3Uxdggt88pY)
+```text
+/ShizoAI-Studio/.streamlit/config.toml
+/ShizoAI-Studio/workspace/user0/o0rb.code/addons/agent/shizoai/assets/config.json
+/ShizoAI-Studio/workspace/user0/o0rb.code/addons/agent/shizoai/assets/config.toml
+/ShizoAI-Studio/workspace/user0/o0rb.code/addons/agent/shizoai/assets/crews/
+```
 
-## Star History
+Sensitive runtime data such as OAuth tokens should **not** be baked into the image.
 
-<a href="https://star-history.com/#strnad/CrewAI-Studio&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=strnad/CrewAI-Studio&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=strnad/CrewAI-Studio&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=strnad/CrewAI-Studio&type=Date" />
- </picture>   
-</a>
+---
+
+## Environment Variables
+
+Useful environment variables depend on your deployment, but commonly include provider and service configuration such as:
+
+```bash
+OLLAMA_HOST=http://ollama:11434
+OLLAMA_MODELS=llama3.1:8b,mistral-nemo:latest
+OPENAI_API_KEY=...
+OPENROUTER_API_KEY=...
+GROQ_API_KEY=...
+DEEPSEEK_API_KEY=...
+GOOGLE_AISTUDIO_API=...
+SHIZOAI_API_KEYS=...
+```
+
+For a secure deployment, configure secrets through your orchestrator or secret manager rather than committing them to the repository.
+
+---
+
+## API Endpoints
+
+Common endpoints include:
+
+```text
+GET  /health
+GET  /ready
+GET  /metrics
+GET  /mcp/status
+GET  /v1/models
+POST /v1/chat/completions
+```
+
+MCP/CRUD routes are mounted under `/mcp`.
+
+Example health check:
+
+```bash
+curl http://localhost:8080/health
+```
+
+Example OpenAI-compatible model list:
+
+```bash
+curl -H "Authorization: Bearer ${SHIZOAI_API_KEY}" \
+  http://localhost:8080/v1/models
+```
+
+---
+
+## Project Layout
+
+```text
+.
+├── assets/                 # Config and builtin crew/template assets
+├── build/
+│   ├── Dockerfile          # Container build definition
+│   ├── requirements.txt    # Python dependencies used by the Docker build
+│   ├── app/                # Streamlit/UI-only overlay
+│   ├── api/                # FastAPI/MCP/gateway-only overlay
+│   ├── shared/             # Shared modules copied into both runtime trees
+│   └── img/                # Logos, favicon, screenshots/assets
+├── TODO.md                 # Current development notes and open split tasks
+└── README.md
+```
+
+---
+
+## Development Notes
+
+### Validate Python Sources
+
+```bash
+python3 -m py_compile $(find build/app build/api build/shared -name '*.py' -print)
+```
+
+### Validate i18n JSON
+
+```bash
+python3 - <<'PY'
+import json, pathlib
+for p in pathlib.Path('build/shared/i18n').glob('*.json'):
+    json.load(open(p, encoding='utf-8'))
+    print('json_ok', p)
+PY
+```
+
+### Runtime Smoke Checks
+
+After deployment/restart:
+
+```bash
+curl -fsS http://localhost:8080/health
+curl -fsS http://localhost:3000/_stcore/health
+```
+
+Check logs for:
+
+```text
+Traceback
+ImportError
+ModuleNotFoundError
+SyntaxError
+```
+
+---
+
+## Status
+
+ShizoAI is under active development.
+
+Recently implemented areas include:
+
+- ShizoAI/Shizopi rebrand
+- split `build/app`, `build/api`, `build/shared` overlay layout
+- shared category system for Templates, Crews, Agents, and Tasks
+- Kanban/category integration
+- template snapshot import/export improvements
+- LLM provider management and usage metrics work
+- OAuth-related provider groundwork
+- rebuild-safe static asset handling via `build/img`
+
+See [`TODO.md`](TODO.md) for current implementation notes and remaining validation tasks.
+
+---
+
+## Relationship to CrewAI Studio
+
+ShizoAI is a refork/extension built on top of the original CrewAI Studio concept and still uses the upstream `crewai` ecosystem where appropriate.
+
+The project intentionally keeps upstream Python package names/imports such as:
+
+```python
+from crewai import ...
+import crewai_tools
+```
+
+Those are external dependencies and should not be renamed.
+
+---
+
+## License
+
+License information should follow the repository's license file once finalized. If this repository includes upstream CrewAI Studio code, preserve and respect the applicable upstream license notices.
+
+---
+
+<p align="center">
+  <strong>ShizoAI — build, run, organize, and expose multi-agent workflows.</strong>
+</p>

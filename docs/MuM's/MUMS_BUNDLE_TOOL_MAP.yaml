@@ -1,0 +1,810 @@
+# MuM's Bundle → Tool Map
+# Multiple-unified-Master'Swarm / Megalodon planning artifact
+
+# Machine-readable mapping from capability bundle IDs to concrete MCP tool names.
+# Source of truth for the runtime resolver. See MUMS_CAPABILITY_BUNDLES.yaml
+# for the high-level bundle metadata and MUMS_TOOL_OWNERSHIP_MATRIX.csv
+# for the tool-side ownership matrix.
+
+schema_version: 0.1.0
+artifact: MUMS_BUNDLE_TOOL_MAP
+status: concept
+created_for: shizoai-react/assets/megalodon
+
+# ============================================================================
+# BUNDLE INDEX
+# ============================================================================
+# Each bundle:
+#   id: B<NN>_<name>
+#   sphere: 3 (Raum/data) | 6 (Arbeit-Bewusstsein/reasoning) | 9 (Natur-Zeit-Kausalität/action)
+#   plane: data | reasoning | action
+#   side_effect_class: list of allowed side-effect classes
+#   primary_owner_crews: list of MUMS-C-* crew IDs that own this bundle's tools
+#   allowed_consumer_crews: list of MUMS-C-* crew IDs that may consume this bundle
+#   tool_sources: map of MCP server -> {allow: [...], deny: [...], owner_only: [...]}
+
+bundles:
+
+  # --------------------------------------------------------------------------
+  # B00_market_read — Market, news, search and observability read surface
+  # Sphere 3 (Raum/data). Owner: MarketDataCrew, TechnicalCharting.
+  # --------------------------------------------------------------------------
+  B00_market_read:
+    sphere: 3
+    plane: data
+    side_effect_class: [R0_read_only, R1_analysis_compute]
+    label: "Market, news, search and observability read surface"
+    primary_owner_crews: [MUMS-C-F-01 MarketDataCrew, MUMS-C-F-03 TechnicalCharting]
+    allowed_consumer_crews:
+      - MUMS-C-F-01 MarketDataCrew
+      - MUMS-C-F-03 TechnicalCharting
+      - MUMS-C-F-04 CryptoResearch
+      - MUMS-C-F-05 ForexMacroResearch
+      - MUMS-C-F-06 MacroResearch
+      - MUMS-C-C-02 QuantResearch
+      - MUMS-C-C-04 StrategyBacktest
+      - MUMS-C-M-01 RiskPortfolio
+      - MUMS-C-M-11 CockpitComms
+      - MUMS-C-M-12 HermesExternalOrchestrator
+    tool_sources:
+      tradeus:
+        allow:
+          - get_current_price
+          - get_historical_candles
+          - analyze_orderbook_imbalance
+          - check_system_status
+          - get_full_market_setup
+          - get_stored_data_summary
+          - get_crosschain_prices
+          - list_tradfi_symbols
+          - marketdata_get_candles
+          - marketdata_get_orderbook
+          - marketdata_get_price
+          - marketdata_get_sources_status
+          - marketdata_get_tickers
+          - marketdata_get_top_movers
+          - marketdata_list_markets
+          - marketdata_list_supported_sources
+        deny:
+          - ingest_historical_data
+          - place_smart_order
+          - execute_twap_strategy
+          - execute_twap_order
+          - execute_vwap_order
+          - execute_cross_exchange_arbitrage
+          - execute_dex_web3_swap
+          - execute_crosschain_swap
+          - execute_funding_arbitrage
+          - execute_tradfi_order
+      searxng:
+        allow:
+          - search
+          - search_by_category
+          - search_on_engines
+          - web_url_read
+        deny: []
+      rsshub:
+        allow_patterns:
+          - list_*
+          - get_*
+          - read_*
+          - search_*
+          - fetch_*
+        deny_patterns:
+          - create_*
+          - update_*
+          - delete_*
+      elasticsearch:
+        allow_patterns:
+          - search_*
+          - query_*
+          - get_*
+          - list_*
+        deny_patterns:
+          - index_*
+          - bulk_*
+          - delete_*
+          - update_*
+      grafana:
+        allow_patterns:
+          - query_*
+          - list_*
+          - get_*
+          - search_*
+          - check_datasources_health
+          - generate_deeplink
+        deny_patterns:
+          - create_*
+          - update_*
+          - delete_*
+          - install_*
+          - alerting_manage_rules
+      downloader_planned:
+        allow_patterns:
+          - status_*
+          - list_jobs
+          - get_job
+          - preview_scope
+        deny_patterns:
+          - download_*
+          - crawl_*
+          - mirror_*
+          - archive_*
+    write_policy: none
+    handoff_to: [B02_quant_read, B04_backtest_paper, B08_risk_veto]
+
+  # --------------------------------------------------------------------------
+  # B01_sentiment_read — Social, news, whale, retail and macro sentiment read
+  # Sphere 3. Owner: SentimentIntelligence, NewsDesk.
+  # --------------------------------------------------------------------------
+  B01_sentiment_read:
+    sphere: 3
+    plane: data
+    side_effect_class: [R0_read_only, R1_analysis_compute]
+    label: "Social, news, whale, retail and macro sentiment read surface"
+    primary_owner_crews: [MUMS-C-F-02 SentimentIntelligence, MUMS-C-F-07 NewsDesk]
+    allowed_consumer_crews:
+      - MUMS-C-F-04 CryptoResearch
+      - MUMS-C-F-05 ForexMacroResearch
+      - MUMS-C-F-06 MacroResearch
+      - MUMS-C-C-04 StrategyBacktest
+      - MUMS-C-M-01 RiskPortfolio
+    tool_sources:
+      tradeus:
+        categories: [sentiment, social_sentiment, onchain, external]
+        allow:
+          - check_retail_sentiment
+          - analyze_combined_sentiment
+          - get_alpha_score
+          - compare_tokens
+          - analyze_google_trends
+          - analyze_news_sentiment
+          - analyze_reddit_sentiment
+          - analyze_twitter_sentiment
+          - analyze_whale_movements
+          - scan_pending_whales
+          - check_contract_mempool_traffic
+          - check_fear_and_greed
+          - read_knowledge_wiki
+          - list_wiki_topics
+        deny:
+          - whale_alert
+          - write_knowledge_wiki
+      trading_mcp_geopolitical:
+        allow:
+          - geo_browse
+          - geo_events
+          - geo_maritime
+      trading_mcp_personas:
+        allow:
+          - akel_list_signals
+          - akel_list_forecasts
+          - analyze
+          - compare
+          - list_personas
+        append_only:
+          - akel_record_feedback
+        deny:
+          - activate_persona
+      rsshub:
+        allow_patterns:
+          - list_*
+          - get_*
+          - read_*
+          - search_*
+          - fetch_*
+      searxng:
+        allow:
+          - search
+          - search_by_category
+          - search_on_engines
+          - web_url_read
+    write_policy: none
+    handoff_to: [B02_quant_read, B04_backtest_paper, B08_risk_veto]
+
+  # --------------------------------------------------------------------------
+  # B02_quant_read — Quant, options, regime, risk math, portfolio analytics
+  # Sphere 6 (Arbeit/reasoning). Owner: QuantResearch, RiskModeling.
+  # --------------------------------------------------------------------------
+  B02_quant_read:
+    sphere: 6
+    plane: reasoning
+    side_effect_class: [R0_read_only, R1_analysis_compute]
+    label: "Quant, options, regime, risk math and portfolio analytics"
+    primary_owner_crews: [MUMS-C-C-02 QuantResearch, MUMS-C-C-06 RiskModeling]
+    allowed_consumer_crews:
+      - MUMS-C-C-04 StrategyBacktest
+      - MUMS-C-C-03 OptionsQuant
+      - MUMS-C-M-01 RiskPortfolio
+      - MUMS-C-F-03 TechnicalCharting
+    tool_sources:
+      trading_mcp_quantlib:
+        allow_patterns:
+          - ql_*
+        allow_examples:
+          - ql_discount_factor
+          - ql_forward_rate
+          - ql_asian_option_price
+          - ql_heston_price_european
+          - ql_var_historical
+          - ql_portfolio_optimize
+        deny_patterns: []
+      tradeus:
+        categories: [analysis, options, regime, risk, wallet_manager, yield_farming]
+        allow:
+          - analyze_dynamic_trend
+          - check_mtf_alignment
+          - calculate_stat_arb
+          - run_strategy_backtest
+          - get_top_historical_strategies
+          - price_option_black_scholes
+          - calculate_greens
+          - get_options_chain
+          - analyze_covered_call
+          - suggest_options_strategy
+          - detect_market_regime
+          - get_current_regime_confidence
+          - list_available_regimes
+          - validate_trade_risk
+          - calculate_dynamic_stop_loss
+          - calculate_optimal_position_size
+          - scan_for_flash_crash
+          - calculate_funding_apy
+          - calculate_funding_position
+          - calculate_impermanent_loss
+          - analyze_funding_opportunity
+          - compare_exchanges
+          - estimate_bridge_time_and_fees
+          - estimate_yield_farming_returns
+          - find_bridge_arbitrage
+          - find_funding_arbitrage
+          - get_all_crosschain_opportunities
+          - get_correlation_heatmap
+          - get_crosschain_prices
+          - get_funding_opportunities
+          - get_funding_schedule
+          - scan_for_sandwich_attacks
+          - scan_highest_yield_pools
+          - scan_protocol_tvl
+          - scan_yield_opportunities
+          - simulate_transaction_outcome
+          - simulate_wallet_trade
+          - check_contract_mempool_traffic
+          - check_circuit_status
+          - calculate_portfolio_var
+          - calculate_wallet_risk
+          - calculate_impermanent_loss
+          - get_pool_composition
+          - estimate_yield_farming_returns
+          - scan_yield_opportunities
+        deny:
+          - record_trade_pnl
+          - initialize_circuit_breaker
+          - manual_circuit_reset
+    write_policy: none
+    handoff_to: [B04_backtest_paper, B08_risk_veto]
+
+  # --------------------------------------------------------------------------
+  # B03_akel_forecast — Akel forecast, causal mesh, predictive signal ingestion
+  # Sphere 6. Owner: AkelForecast, CausalMesh.
+  # --------------------------------------------------------------------------
+  B03_akel_forecast:
+    sphere: 6
+    plane: reasoning
+    side_effect_class: [R0_read_only, R1_analysis_compute, R2_append_only]
+    label: "Akel forecast, causal mesh and predictive signal ingestion"
+    primary_owner_crews: [MUMS-C-C-05 AkelForecast, MUMS-C-M-09 CausalMesh]
+    allowed_consumer_crews:
+      - MUMS-C-C-01 TradeDeskOrchestrator
+      - MUMS-C-C-04 StrategyBacktest
+      - MUMS-C-M-01 RiskPortfolio
+      - MUMS-C-F-03 TechnicalCharting
+      - MUMS-C-F-04 CryptoResearch
+    tool_sources:
+      akel:
+        allow_patterns:
+          - ^.*_(list|get|query|read|forecast|signal|predict|fetch|search|snapshot|view|show|export|active_sources|analyze|backtest|binance_backfill|build_evidence_features|calibration|compare|create_cross_market_ensemble|create_dataset_manifest|create_feature_set|create_promotion_proposal|create_rsshub_campaign|dispatch|federation|get_agent|get_bars|get_drift|get_ensemble|get_evidence|get_health|get_horizon|get_lichen|get_marketdata|get_mt5|get_ohlc|get_promotion|get_score|get_soredia|get_sources|get_strategy|get_symbols|get_tick|get_user|ingest|lichen|list_active|list_agents|list_campaigns|list_evidence|list_horizons|list_horizon|list_marketdata|list_mt5|list_rsshub|list_signals|list_strategies|list_strategies_brief|marketdata|mt5|optimize|publish|read_blueprint|read_strategies|register|register_campaign|register_strategy|search_active|soredia|soredia_verify|status|stop|tail|trace|trigger|update|upload|verify|veto|version|warmup)_
+        deny_patterns:
+          - ^.*_(execute|trade|place|cancel|delete|close|wipe)_
+          - execute_*
+          - trade_*
+          - place_*
+          - cancel_*
+          - delete_*
+          - akel_unregister_
+          - akel_kill_
+      trading_mcp_personas:
+        allow:
+          - akel_list_signals
+          - akel_list_forecasts
+          - analyze
+          - compare
+          - list_personas
+        append_only:
+          - akel_record_feedback
+        deny:
+          - activate_persona
+      terra:
+        allow:
+          - mesh_predict
+          - get_predictions
+          - get_metrics
+          - compare_with_baseline
+          - predict
+          - get_signal
+          - adversarial_score
+          - arena_leaderboard
+          - arena_predictions
+          - arena_strategies
+          - backtest_equity_curve
+          - backtest_runs
+          - backtest_trades
+          - explainer_get
+          - explainer_list
+          - check_drift
+          - discover_causal_dag
+          - motte_catalog
+          - motte_bricks_list
+          - motte_aqp_validate
+          - motte_admin_files_list
+          - motte_boot_frame
+          - forge_list
+          - get_predictions
+          - get_metrics
+          - compare_with_baseline
+          - get_run_status
+          - get_run_logs
+        deny:
+          - register_predictor
+          - validate_predictor
+          - schedule_prediction
+          - add_provider
+          - remove_provider
+          - run_bricks
+    write_policy: append_only_feedback_by_owner
+    handoff_to: [B04_backtest_paper, B08_risk_veto]
+
+  # --------------------------------------------------------------------------
+  # B04_backtest_paper — Backtest, paper venue, arena, strategy workflow sandbox
+  # Sphere 6. Owner: StrategyBacktest, PaperArena, StrategyLab.
+  # --------------------------------------------------------------------------
+  B04_backtest_paper:
+    sphere: 6
+    plane: reasoning
+    side_effect_class: [R0_read_only, R1_analysis_compute, R2_append_only, R3_state_write]
+    label: "Backtest, paper venue, arena and strategy workflow sandbox"
+    primary_owner_crews: [MUMS-C-C-04 StrategyBacktest, MUMS-C-M-07 PaperArena, MUMS-C-M-08 StrategyLab]
+    allowed_consumer_crews:
+      - MUMS-C-C-01 TradeDeskOrchestrator
+      - MUMS-C-M-01 RiskPortfolio
+      - MUMS-C-C-02 QuantResearch
+      - MUMS-C-F-03 TechnicalCharting
+    tool_sources:
+      tradeus:
+        allow:
+          - run_strategy_backtest
+          - backtest_options_strategy
+          - optimize_strategy_parameters
+          - ingest_historical_data
+          - get_stored_data_summary
+        deny_patterns:
+          - place_*
+          - execute_*
+          - cancel_*
+          - close_*
+          - modify_*
+          - switch_*
+      trading_mcp_alphaarena:
+        allow:
+          - arena_list_competitions
+          - arena_list_bots
+          - arena_get_leaderboard
+        owner_only:
+          - arena_create_competition
+          - arena_register_bot
+          - arena_start_competition
+      trading_mcp_papervenue:
+        allow:
+          - list_markets
+          - snapshot
+          - get_positions
+          - get_pnl
+        owner_only:
+          - place_order
+          - cancel_order
+        deny_patterns:
+          - live_*
+          - real_*
+          - broker_order
+          - broker_cancel
+      trading_mcp_nodeeditor:
+        allow:
+          - nodes_workflows
+          - nodes_get
+          - nodes_runs
+        owner_only:
+          - nodes_save
+          - nodes_replay
+          - nodes_delete
+      terra:
+        allow_patterns:
+          - run_backtest
+          - get_*
+          - list_*
+          - compare_*
+          - validate_*
+        deny_patterns:
+          - force_*
+          - promote_*
+          - deploy_*
+    write_policy: sandbox_only
+    handoff_to: [B08_risk_veto, B07_execution_live]
+
+  # --------------------------------------------------------------------------
+  # B05_memory_read — Spherion/MinIO/PostgreSQL knowledge and audit retrieval
+  # Sphere 3. Owner: MemoryCartographer, JournalAudit.
+  # --------------------------------------------------------------------------
+  B05_memory_read:
+    sphere: 3
+    plane: data
+    side_effect_class: [R0_read_only]
+    label: "Spherion/MinIO/PostgreSQL knowledge and audit retrieval"
+    primary_owner_crews: [MUMS-C-M-05 MemoryCartographer, MUMS-C-M-04 JournalAudit]
+    allowed_consumer_crews:
+      - all_research_crews
+      - MUMS-C-C-01 TradeDeskOrchestrator
+      - MUMS-C-M-01 RiskPortfolio
+      - MUMS-C-M-12 HermesExternalOrchestrator
+    tool_sources:
+      spherion:
+        allow:
+          - galaxy_list
+          - galaxy_get
+          - galaxy_get_verse
+          - galaxy_stats
+          - bubble_get
+          - search
+          - search_advanced
+          - search_semantic
+          - memory_search
+          - memory_recent
+          - memory_store
+          - get_connected_bubbles
+          - get_bubbles_in_radius
+          - proxy_validate
+        deny:
+          - bubble_create
+          - bubble_update
+          - bubble_link
+          - bubble_delete
+          - link_create
+          - link_delete
+      minio:
+        allow:
+          - list_buckets
+          - list_objects
+          - get_object
+          - stat_object
+          - presigned_get_object
+        deny:
+          - put_object
+          - delete_object
+      elasticsearch:
+        allow_patterns:
+          - search_*
+          - query_*
+          - get_*
+          - list_*
+      postgresql:
+        allow:
+          - pg_query
+          - pg_list_tables
+          - pg_describe_table
+        deny:
+          - pg_execute
+          - pg_insert
+          - pg_update
+          - pg_delete
+    write_policy: none
+    handoff_to: [B06_memory_write]
+
+  # --------------------------------------------------------------------------
+  # B06_memory_write — Memory write, audit chain ingestion
+  # Sphere 3. Owner: MemoryCartographer, JournalAudit, DataOps.
+  # --------------------------------------------------------------------------
+  B06_memory_write:
+    sphere: 3
+    plane: data
+    side_effect_class: [R0_read_only, R2_append_only, R3_state_write]
+    label: "Spherion/MinIO/PostgreSQL memory write + audit chain"
+    primary_owner_crews: [MUMS-C-M-05 MemoryCartographer, MUMS-C-M-04 JournalAudit, MUMS-C-F-09 DataOps]
+    allowed_consumer_crews:
+      - MUMS-C-C-01 TradeDeskOrchestrator
+      - MUMS-C-C-04 StrategyBacktest
+      - MUMS-C-M-01 RiskPortfolio
+      - MUMS-C-M-02 ComplianceSecurity
+      - MUMS-C-M-12 HermesExternalOrchestrator
+    tool_sources:
+      spherion:
+        owner_only:
+          - bubble_create
+          - bubble_update
+          - bubble_link
+          - bubble_delete
+          - galaxy_create
+          - galaxy_share
+          - galaxy_publish
+      minio:
+        owner_only:
+          - put_object
+          - delete_object
+      postgresql:
+        owner_only:
+          - pg_execute
+          - pg_insert
+          - pg_update
+      elasticsearch:
+        owner_only:
+          - index_*
+          - bulk_*
+          - update_*
+      akel:
+        append_only:
+          - akel_record_feedback
+    write_policy: owner_only
+    handoff_to: [B05_memory_read]
+
+  # --------------------------------------------------------------------------
+  # B07_execution_live — Live broker / hummingbot / mt5 / alpaca / ibkr
+  # Sphere 9 (Natur/action). Owner: ExecutionDesk ONLY.
+  # --------------------------------------------------------------------------
+  B07_execution_live:
+    sphere: 9
+    plane: action
+    side_effect_class: [R4_execution_market]
+    label: "Live execution substrate: brokers, hummingbot, mt5, alpaca, ibkr"
+    primary_owner_crews: [MUMS-C-M-06 ExecutionDesk]
+    allowed_consumer_crews:
+      - MUMS-C-M-06 ExecutionDesk
+    tool_sources:
+      trading_mcp_broker:
+        owner_only:
+          - broker_order
+          - broker_cancel
+      hummingbot:
+        owner_only:
+          - hummingbot_start_bot
+          - hummingbot_stop_bot
+          - hummingbot_active_bots
+          - hummingbot_status
+          - hummingbot_list_accounts
+          - hummingbot_list_portfolio
+          - hummingbot_portfolio_value_usd
+          - hummingbot_trade_history
+        append_only:
+          - hummingbot_get_price
+          - hummingbot_market_snapshot
+      mqtt_bridge:
+        allow:
+          - hummingbot_status
+          - mqtt_recent_events
+          - mqtt_health
+          - mqtt_tail
+        owner_only:
+          - mqtt_publish
+      mt5:
+        owner_only:
+          - mt5_order_send
+          - mt5_close_position
+          - mt5_modify_position
+      tradeus:
+        owner_only:
+          - place_smart_order
+          - execute_twap_order
+          - execute_vwap_order
+          - execute_cross_exchange_arbitrage
+          - execute_crosschain_swap
+          - execute_dex_web3_swap
+          - execute_funding_arbitrage
+          - execute_tradfi_order
+          - close_tradfi_position
+          - modify_tradfi_position
+          - cancel_execution_order
+          - switch_tradfi_account
+      trading_mcp_papervenue:
+        owner_only:
+          - place_order
+          - cancel_order
+        deny_patterns:
+          - live_*
+          - real_*
+    write_policy: live_only_with_cosign
+    handoff_to: [B08_risk_veto]
+    veto_required_from: [MUMS-C-M-01 RiskPortfolio, MUMS-C-M-02 ComplianceSecurity]
+
+  # --------------------------------------------------------------------------
+  # B08_risk_veto — Risk veto, circuit breakers, kill switch surface
+  # Sphere 9. Owner: RiskPortfolio.
+  # --------------------------------------------------------------------------
+  B08_risk_veto:
+    sphere: 9
+    plane: action
+    side_effect_class: [R0_read_only, R1_analysis_compute, R3_state_write, R4_execution_market]
+    label: "Risk veto, circuit breakers and kill switch"
+    primary_owner_crews: [MUMS-C-M-01 RiskPortfolio]
+    allowed_consumer_crews:
+      - MUMS-C-M-01 RiskPortfolio
+      - MUMS-C-C-01 TradeDeskOrchestrator
+      - MUMS-C-M-06 ExecutionDesk
+      - MUMS-C-M-02 ComplianceSecurity
+      - MUMS-C-M-12 HermesExternalOrchestrator
+    tool_sources:
+      tradeus:
+        owner_only:
+          - record_trade_pnl
+          - initialize_circuit_breaker
+          - manual_circuit_reset
+          - validate_trade_risk
+          - validate_position_limit
+          - check_circuit_status
+          - get_stored_data_summary
+      hummingbot:
+        owner_only:
+          - hummingbot_stop_bot
+      hummingbot:
+        owner_only:
+          - hummingbot_stop_bot
+      mt5:
+        owner_only:
+          - mt5_close_position
+      hermes:
+        owner_only:
+          - mums_kill_switch_engage
+          - mums_pause_execution
+          - mums_resume_execution
+          - mums_risk_veto
+    write_policy: veto_only
+    handoff_to: [B07_execution_live]
+
+  # --------------------------------------------------------------------------
+  # B09_compliance_security — Compliance, audit chain, MEV/security preflight
+  # Sphere 9. Owner: ComplianceSecurity, MEVSecurity.
+  # --------------------------------------------------------------------------
+  B09_compliance_security:
+    sphere: 9
+    plane: action
+    side_effect_class: [R0_read_only, R1_analysis_compute, R3_state_write]
+    label: "Compliance, audit chain and security preflight"
+    primary_owner_crews: [MUMS-C-M-02 ComplianceSecurity, MUMS-C-M-03 MEVSecurity]
+    allowed_consumer_crews:
+      - MUMS-C-M-02 ComplianceSecurity
+      - MUMS-C-M-01 RiskPortfolio
+      - MUMS-C-M-06 ExecutionDesk
+      - MUMS-C-C-01 TradeDeskOrchestrator
+      - MUMS-C-M-12 HermesExternalOrchestrator
+    tool_sources:
+      tradeus:
+        owner_only:
+          - route_via_private_mempool
+          - simulate_transaction_outcome
+      trading_mcp_broker:
+        owner_only:
+          - get_audit_log
+      hermes:
+        owner_only:
+          - mums_audit_trail
+          - mums_incident_declare
+          - mums_incident_close
+          - mums_replay_session
+    write_policy: gated_compliance
+
+  # --------------------------------------------------------------------------
+  # B10_cockpit_comm — Matrix/Spherion reporting, escalation dispatcher
+  # Sphere 9. Owner: CockpitComms.
+  # --------------------------------------------------------------------------
+  B10_cockpit_comm:
+    sphere: 9
+    plane: action
+    side_effect_class: [R0_read_only, R2_append_only, R3_state_write]
+    label: "Matrix/Spherion reporting and escalation dispatcher"
+    primary_owner_crews: [MUMS-C-M-11 CockpitComms]
+    allowed_consumer_crews:
+      - MUMS-C-C-01 TradeDeskOrchestrator
+      - MUMS-C-M-01 RiskPortfolio
+      - MUMS-C-M-02 ComplianceSecurity
+      - MUMS-C-M-06 ExecutionDesk
+      - MUMS-C-M-12 HermesExternalOrchestrator
+    tool_sources:
+      matrix_synapse:
+        owner_only:
+          - create_room
+          - set_room_name
+          - set_room_topic
+          - send_message
+          - send_direct_message
+          - invite_user
+          - join_room
+          - leave_room
+        allow:
+          - get_room_info
+          - list_joined_rooms
+          - get_room_messages
+          - get_notification_counts
+          - search_public_rooms
+      spherion:
+        owner_only:
+          - bubble_create
+          - galaxy_publish
+        allow:
+          - bubble_get
+          - galaxy_list
+          - search
+    write_policy: report_only
+
+  # --------------------------------------------------------------------------
+  # B11_swarm_admin — Swarm admin plane: roster, schedule, model tier
+  # Sphere 9. Owner: SwarmAdminImporter + HermesExternalOrchestrator.
+  # --------------------------------------------------------------------------
+  B11_swarm_admin:
+    sphere: 9
+    plane: action
+    side_effect_class: [R3_state_write, R5_admin_shell_or_system]
+    label: "Swarm admin plane: roster, schedule, model tier, kill switch"
+    primary_owner_crews: [MUMS-C-M-12 HermesExternalOrchestrator]
+    allowed_consumer_crews:
+      - MUMS-C-M-12 HermesExternalOrchestrator
+    tool_sources:
+      shizoai_admin:
+        owner_only:
+          - mums_initiation_kickoff
+          - mums_bootstrap_init
+          - mums_bootstrap_validate
+          - mums_bootstrap_migrate
+          - mums_xcrew_add
+          - mums_xcrew_remove
+          - mums_schedule
+          - mums_schedule_pause
+          - mums_schedule_resume
+          - mums_trigger
+          - mums_model_tier
+          - mums_knowledge_sync
+          - mums_fork_crew
+      hermes:
+        owner_only:
+          - hermes_execute
+          - mqtt_publish
+          - agent_shell
+          - create_incident
+    write_policy: admin_only
+
+# ============================================================================
+# AGGREGATE STATS
+# ============================================================================
+# Used by the bootstrap validator to ensure tools are well-distributed.
+aggregate_stats:
+  total_bundles: 12
+  bundles_per_sphere:
+    "3": 4    # B00, B01, B05, B06
+    "6": 3    # B02, B03, B04
+    "9": 5    # B07, B08, B09, B10, B11
+  bundles_per_plane:
+    "data": 4
+    "reasoning": 3
+    "action": 5
+  bundles_with_owner_only_tools:
+    - B04_backtest_paper
+    - B05_memory_read
+    - B06_memory_write
+    - B07_execution_live
+    - B08_risk_veto
+    - B09_compliance_security
+    - B10_cockpit_comm
+    - B11_swarm_admin
+  bundles_with_append_only:
+    - B03_akel_forecast
+    - B06_memory_write
+  bundles_with_R4_execution:
+    - B07_execution_live
+    - B08_risk_veto
+  bundles_with_R5_admin:
+    - B11_swarm_admin

@@ -1,0 +1,271 @@
+/**
+ * Login Screen — Shielded Orange Theme
+ * Inspired by o0rb.it, simplified for functional use
+ */
+
+'use client';
+
+import { useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/lib/auth';
+
+const LOGO = `
+██████╗ ███████╗ ██████╗ ███████╗██╗     ██╗███╗   ██╗
+██╔══██╗██╔════╝██╔═══██╗██╔════╝██║     ██║████╗  ██║
+██████�║█████╗  ██║   ██║█████╗  ██║     ██║██╔██╗ ██║
+██╔══██║██╔══╝  ██║   ██║██╔══╝  ██║     ██║██║╚██╗██║
+██║  ██║███████╗╚██████╔╝███████╗███████╗██║██╗ ╚████║
+╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚══════╝╚══════╝╚═╝╚═╝  ╚═══╝
+`;
+
+export default function LoginScreen() {
+  const router = useRouter();
+  const { login, loginWithOidc } = useAuth();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  // Get OIDC issuer from env (runtime)
+  const oidcIssuer = typeof window !== 'undefined' ? (window as any).__env?.NEXT_PUBLIC_OIDC_ISSUER : null;
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      await login(username, password);
+      router.push('/');
+    } catch (err: any) {
+      setError(err.message || 'Login failed');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="login-container">
+      {/* Background Effect */}
+      <div className="login-bg" />
+      
+      <div className="login-card">
+        {/* Logo */}
+        <pre className="login-logo">{LOGO}</pre>
+        
+        <div className="login-title">ShizoAI Studio</div>
+        <div className="login-subtitle">Autonomous AI Agent Platform</div>
+
+        {/* Login Form */}
+        <form onSubmit={handleSubmit} className="login-form">
+          <div className="form-group">
+            <label htmlFor="username">Username</label>
+            <input
+              id="username"
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="admin"
+              autoComplete="username"
+              required
+            />
+          </div>
+          
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              autoComplete="current-password"
+              required
+            />
+          </div>
+
+          {error && <div className="login-error">{error}</div>}
+
+          <button type="submit" disabled={loading} className="btn-primary login-btn">
+            {loading ? 'Authenticating...' : 'Enter'}
+          </button>
+        </form>
+
+        {/* OIDC Button */}
+        {oidcIssuer && (
+          <div className="login-divider">
+            <span>or</span>
+          </div>
+        )}
+        {oidcIssuer && (
+          <button onClick={loginWithOidc} className="btn-secondary login-btn-oidc">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
+            </svg>
+            Continue with SSO
+          </button>
+        )}
+
+        {/* Footer */}
+        <div className="login-footer">
+          <span>Shielded Orange</span> • <span>v1.00</span>
+        </div>
+      </div>
+
+      <style>{`
+        .login-container {
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 1rem;
+          position: relative;
+          overflow: hidden;
+        }
+        
+        .login-bg {
+          position: absolute;
+          inset: 0;
+          background: 
+            radial-gradient(circle at 20% 80%, var(--color-primary-muted) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, var(--color-primary-muted) 0%, transparent 50%),
+            var(--color-bg-dark);
+          animation: bg-pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes bg-pulse {
+          0%, 100% { opacity: 0.5; }
+          50% { opacity: 1; }
+        }
+        
+        .login-card {
+          position: relative;
+          width: 100%;
+          max-width: 400px;
+          background: var(--color-bg-card);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-lg);
+          padding: 2.5rem;
+          box-shadow: 0 0 60px var(--color-primary-muted);
+        }
+        
+        .login-logo {
+          font-size: 8px;
+          line-height: 1.1;
+          color: var(--color-primary);
+          text-align: center;
+          margin: 0 0 1.5rem;
+          opacity: 0.9;
+        }
+        
+        .login-title {
+          font-size: 1.5rem;
+          font-weight: 700;
+          text-align: center;
+          color: var(--color-text);
+          margin-bottom: 0.25rem;
+        }
+        
+        .login-subtitle {
+          font-size: 0.75rem;
+          text-align: center;
+          color: var(--color-text-muted);
+          margin-bottom: 2rem;
+        }
+        
+        .login-form {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+        
+        .form-group {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        
+        .form-group label {
+          font-size: 0.75rem;
+          font-weight: 500;
+          color: var(--color-text-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+        
+        .form-group input {
+          padding: 0.75rem 1rem;
+          font-size: 0.875rem;
+          background: var(--color-bg-input);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-md);
+          color: var(--color-text);
+          outline: none;
+          transition: border-color var(--transition);
+        }
+        
+        .form-group input:focus {
+          border-color: var(--color-primary);
+        }
+        
+        .form-group input::placeholder {
+          color: var(--color-text-dim);
+        }
+        
+        .login-error {
+          padding: 0.75rem;
+          font-size: 0.875rem;
+          color: var(--color-error);
+          background: var(--color-error);
+          background: rgba(239, 68, 68, 0.1);
+          border: 1px solid var(--color-error);
+          border-radius: var(--radius-md);
+          text-align: center;
+        }
+        
+        .login-btn {
+          width: 100%;
+          padding: 0.875rem;
+          font-size: 0.875rem;
+          font-weight: 600;
+          margin-top: 0.5rem;
+        }
+        
+        .login-divider {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          margin: 1.5rem 0;
+          color: var(--color-text-dim);
+          font-size: 0.75rem;
+        }
+        
+        .login-divider::before,
+        .login-divider::after {
+          content: '';
+          flex: 1;
+          height: 1px;
+          background: var(--color-border);
+        }
+        
+        .login-btn-oidc {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+          padding: 0.875rem;
+          font-size: 0.875rem;
+        }
+        
+        .login-footer {
+          margin-top: 2rem;
+          text-align: center;
+          font-size: 0.75rem;
+          color: var(--color-text-dim);
+        }
+      `}</style>
+    </div>
+  );
+}

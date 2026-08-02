@@ -1,0 +1,431 @@
+# MuM's Risk Limits
+# Multiple-unified-Master'Swarm / Megalodon planning artifact
+
+# Numeric risk limits enforced by RiskPortfolio (M-01) + RiskModeling (C-06).
+# Every R4 action is checked against these limits before execution.
+# If breached, the RiskPortfolio veto is automatic and the operator must
+# override explicitly (mums-risk-veto).
+
+schema_version: 0.1.0
+artifact: MUMS_RISK_LIMITS
+status: concept
+created_for: shizoai-react/assets/megalodon
+default_currency: "USD"
+
+# ============================================================================
+# PORTFOLIO-LEVEL LIMITS
+# Hard caps applied to the entire swarm.
+# ============================================================================
+portfolio_limits:
+
+  # --------------------------------------------------------------------------
+  # Total capital cap
+  # --------------------------------------------------------------------------
+  total_capital_cap_usd:
+    hard_cap: 1000000
+    soft_cap: 750000
+    warning_threshold_pct: 80
+    description: "Maximum deployed capital across all strategies + venues."
+    owner: "MUMS-C-M-01 RiskPortfolio"
+    enforced_by: ["MUMS-A-M-01-03 LimitEnforcer"]
+
+  # --------------------------------------------------------------------------
+  # Daily P&L limits
+  # --------------------------------------------------------------------------
+  daily_loss_limit_usd:
+    hard_cap: 50000
+    soft_cap: 25000
+    warning_threshold_pct: 50
+    description: "Maximum daily loss before auto-pause."
+    auto_action_at_hard: "mums-pause-execution"
+    owner: "MUMS-C-M-01 RiskPortfolio"
+    enforced_by: ["MUMS-A-M-01-04 DrawdownWatchdog"]
+
+  daily_profit_cap_usd:
+    hard_cap: 200000
+    soft_cap: 100000
+    description: "Profit-taking target — flag when reached."
+    auto_action_at_hard: "alert_only"
+    owner: "MUMS-C-M-01 RiskPortfolio"
+
+  # --------------------------------------------------------------------------
+  # Drawdown limits
+  # --------------------------------------------------------------------------
+  max_drawdown_pct:
+    hard_cap: 18
+    soft_cap: 12
+    warning_threshold_pct: 8
+    description: "Maximum drawdown from peak equity before auto-pause."
+    auto_action_at_hard: "mums-pause-execution"
+    auto_action_at_soft: "alert_level_2"
+    owner: "MUMS-C-M-01 RiskPortfolio"
+    enforced_by: ["MUMS-A-M-01-04 DrawdownWatchdog"]
+
+  intra_day_drawdown_pct:
+    hard_cap: 8
+    soft_cap: 5
+    description: "Maximum intraday drawdown."
+    auto_action_at_hard: "mums-pause-execution"
+    owner: "MUMS-C-M-01 RiskPortfolio"
+
+  # --------------------------------------------------------------------------
+  # VaR limits
+  # --------------------------------------------------------------------------
+  var_1d_99_usd:
+    hard_cap: 100000
+    soft_cap: 75000
+    description: "1-day 99% VaR."
+    auto_action_at_hard: "alert_level_3"
+    owner: "MUMS-C-M-01 RiskPortfolio"
+
+  var_10d_99_usd:
+    hard_cap: 250000
+    soft_cap: 200000
+    description: "10-day 99% VaR."
+    auto_action_at_hard: "mums-pause-execution"
+    owner: "MUMS-C-M-01 RiskPortfolio"
+
+  var_breach_ratio:
+    hard_cap: 2.0   # 2× baseline VaR
+    soft_cap: 1.5
+    description: "VaR breach multiplier vs baseline."
+    auto_action_at_hard: "kill_switch_recommend"
+    owner: "MUMS-C-M-01 RiskPortfolio"
+
+# ============================================================================
+# PER-STRATEGY LIMITS
+# ============================================================================
+per_strategy_limits:
+
+  # --------------------------------------------------------------------------
+  # Position size
+  # --------------------------------------------------------------------------
+  max_position_size_pct:
+    hard_cap: 5             # max 5% of portfolio per single position
+    soft_cap: 3
+    description: "Maximum single-position size as % of portfolio."
+    owner: "MUMS-C-M-01 RiskPortfolio"
+
+  max_strategy_allocation_pct:
+    hard_cap: 25            # max 25% per strategy
+    soft_cap: 20
+    description: "Maximum allocation per strategy."
+    owner: "MUMS-C-M-01 RiskPortfolio"
+
+  max_single_order_size_usd:
+    hard_cap: 50000
+    soft_cap: 25000
+    description: "Maximum single order notional."
+    owner: "MUMS-C-M-06 ExecutionDesk"
+
+  max_daily_trades_per_strategy:
+    hard_cap: 100
+    soft_cap: 50
+    description: "Maximum daily trades per strategy."
+    owner: "MUMS-C-M-06 ExecutionDesk"
+
+  # --------------------------------------------------------------------------
+  # Strategy-specific limits
+  # --------------------------------------------------------------------------
+  strategies:
+    momentum:
+      max_allocation_pct: 15
+      max_position_size_pct: 4
+      max_drawdown_pct: 12
+      stop_loss_pct: 3
+      take_profit_pct: 8
+    mean_reversion:
+      max_allocation_pct: 12
+      max_position_size_pct: 3
+      max_drawdown_pct: 10
+      stop_loss_pct: 2
+      take_profit_pct: 5
+    stat_arb:
+      max_allocation_pct: 18
+      max_position_size_pct: 2
+      max_drawdown_pct: 8
+      stop_loss_pct: 1
+      take_profit_pct: 3
+    funding_arb:
+      max_allocation_pct: 20
+      max_position_size_pct: 5
+      max_drawdown_pct: 8
+      stop_loss_pct: 2
+      take_profit_pct: 4
+    options:
+      max_allocation_pct: 10
+      max_position_size_pct: 3
+      max_drawdown_pct: 15
+      stop_loss_pct: 50     # in % of premium
+      take_profit_pct: 100  # in % of premium
+    crypto_onchain:
+      max_allocation_pct: 15
+      max_position_size_pct: 4
+      max_drawdown_pct: 20
+      stop_loss_pct: 8
+      take_profit_pct: 25
+    forex_macro:
+      max_allocation_pct: 8
+      max_position_size_pct: 2
+      max_drawdown_pct: 6
+      stop_loss_pct: 1
+      take_profit_pct: 3
+
+# ============================================================================
+# PER-VENUE LIMITS
+# ============================================================================
+per_venue_limits:
+
+  # Maximum exposure per venue
+  max_exposure_per_venue_pct:
+    binance: 35
+    kraken: 20
+    bybit: 25
+    okx: 20
+    coinbase: 15
+    alpaca: 15
+    ibkr: 25
+    mt5: 25
+    hummingbot_paper: 50
+    hummingbot_live: 30
+
+  # Maximum single trade per venue
+  max_single_trade_per_venue_usd:
+    binance: 100000
+    kraken: 50000
+    bybit: 75000
+    okx: 50000
+    coinbase: 30000
+    alpaca: 50000
+    ibkr: 100000
+    mt5: 100000
+
+  # Counterparty risk tolerance
+  max_counterparty_drawdown_pct:
+    binance: 3
+    kraken: 4
+    bybit: 4
+    okx: 4
+    coinbase: 5
+    alpaca: 5
+    ibkr: 3
+    mt5: 3
+
+# ============================================================================
+# RISK EVENT THRESHOLDS
+# When to auto-escalate / auto-pause / auto-kill
+# ============================================================================
+risk_events:
+
+  flash_crash_detected:
+    threshold_pct: 10           # 10% drop in 5 min
+    severity: 3
+    auto_action: "kill_switch_recommend"
+    description: "Flash crash precursor detected."
+
+  black_swan_detected:
+    threshold_pct: 25           # 25% drop in 1h
+    severity: 5
+    auto_action: "kill_switch_auto_engage"
+    description: "Black swan event."
+
+  stablecoin_depeg:
+    threshold_bp: 100          # 100bp = 1%
+    severity: 4
+    auto_action: "alert_level_3"
+    description: "Stablecoin depeg detected."
+
+  broker_api_timeout:
+    threshold_seconds: 60
+    severity: 3
+    auto_action: "alert_level_3"
+    description: "Broker API unresponsive."
+
+  broker_error_rate_high:
+    threshold_pct: 5
+    window_minutes: 15
+    severity: 3
+    auto_action: "alert_level_3"
+    description: "Broker error rate elevated."
+
+  funding_rate_extreme:
+    threshold_pct: 0.1
+    window_hours: 8
+    severity: 2
+    auto_action: "alert_level_2"
+    description: "Funding rate > ±0.1%/8h."
+
+  vix_spike:
+    threshold: 30
+    severity: 2
+    auto_action: "alert_level_2"
+    description: "VIX spike."
+
+  correlation_break:
+    threshold_sigma: 3
+    window_days: 5
+    severity: 2
+    auto_action: "alert_level_2"
+    description: "Asset correlation break."
+
+  audit_chain_break:
+    severity: 5
+    auto_action: "kill_switch_recommend"
+    description: "Audit chain integrity break."
+
+  position_size_breach:
+    severity: 2
+    auto_action: "block_trade"
+    description: "Position size exceeds hard cap."
+
+  drawdown_warning:
+    threshold_pct: 8
+    severity: 2
+    auto_action: "alert_level_2"
+    description: "Drawdown warning."
+
+  drawdown_soft:
+    threshold_pct: 12
+    severity: 3
+    auto_action: "alert_level_3"
+    description: "Soft drawdown cap reached."
+
+  drawdown_hard:
+    threshold_pct: 18
+    severity: 5
+    auto_action: "mums-pause-execution"
+    description: "Hard drawdown cap reached."
+
+# ============================================================================
+# CIRCUIT BREAKER
+# ============================================================================
+circuit_breaker:
+
+  enabled: true
+  initial_capital_usd: 1000000
+  max_drawdown_pct: 20
+  daily_loss_limit_pct: 10
+  max_consecutive_losses: 5
+  cooldown_minutes: 60
+
+  triggers:
+    - name: "consecutive_losses"
+      count: 5
+      action: "pause"
+    - name: "daily_loss_pct"
+      threshold: 10
+      action: "pause"
+    - name: "drawdown_pct"
+      threshold: 20
+      action: "kill_switch"
+    - name: "volatility_spike"
+      threshold: 3.0    # 3× baseline
+      action: "reduce_size_50pct"
+
+  recovery:
+    requires_operator_clearance: 3
+    requires_cosign: ["MUMS-C-M-01 RiskPortfolio", "MUMS-C-M-02 ComplianceSecurity"]
+    auto_resume_after: "manual_circuit_reset"
+
+# ============================================================================
+# SIZING RULES (Kelly + caps)
+# ============================================================================
+sizing:
+
+  kelly_fraction:
+    base: 0.25       # quarter-Kelly
+    conservative_multiplier: 0.5  # half-quarter-Kelly = 1/8 Kelly
+    max_leverage: 1.0 # no leverage by default
+
+  position_sizer_inputs:
+    win_rate: null       # dynamic from backtest
+    avg_win_pct: null    # dynamic from backtest
+    avg_loss_pct: null   # dynamic from backtest
+    portfolio_usd: null  # dynamic from current state
+
+  caps:
+    per_position_pct: 5
+    per_strategy_pct: 25
+    per_venue_pct: 35
+    per_asset_class_pct: 50
+
+# ============================================================================
+# POSITION LIFECYCLE
+# ============================================================================
+position_lifecycle:
+
+  default_stop_loss_pct: 5
+  default_take_profit_pct: 15
+  trailing_stop:
+    enabled: true
+    activation_pct: 5        # activate after 5% profit
+    trail_pct: 3            # trail by 3%
+  time_stop:
+    enabled: true
+    max_holding_days: 30     # force-close after 30 days
+  scale_out:
+    enabled: true
+    levels:
+      - { pct: 50, size: 33 }   # close 1/3 at 50% target
+      - { pct: 100, size: 33 }  # close another 1/3 at 100% target
+      - { pct: 200, size: 33 }  # close final 1/3 at 200% target
+
+# ============================================================================
+# APPROVAL CHAIN (referenced from owner_veto_chain_kb)
+# ============================================================================
+approval_chain:
+
+  trade_intent:
+    required_cosigns: ["MUMS-C-M-01 RiskPortfolio", "MUMS-C-M-02 ComplianceSecurity"]
+    optional_cosigns: ["MUMS-C-M-06 ExecutionDesk"]
+    clearance_required: 3
+
+  strategy_promotion_paper_to_live:
+    required_cosigns: ["MUMS-C-M-07 PaperStrategyPromoter", "MUMS-C-M-01 RiskPortfolio", "MUMS-C-M-02 ComplianceSecurity"]
+    clearance_required: 3
+    blast_radius_required: true
+
+  strategy_demotion_live_to_paper:
+    required_cosigns: ["MUMS-C-M-07 PaperStrategyDemoter", "MUMS-C-M-01 RiskPortfolio"]
+    clearance_required: 2
+    blast_radius_required: true
+
+  roster_change:
+    required_cosigns: ["MUMS-C-M-12 HermesExternalOrchestrator", "MUMS-C-M-02 ComplianceSecurity"]
+    clearance_required: 3
+    blast_radius_required: true
+
+  risk_veto_override:
+    required_cosigns: ["MUMS-C-M-01 RiskPortfolio", "MUMS-C-M-02 ComplianceSecurity", "MUMS-C-M-12 HermesExternalOrchestrator"]
+    clearance_required: 3
+    size_cap_required: true
+    time_cap_required: true
+
+# ============================================================================
+# REPORTING
+# ============================================================================
+reporting:
+
+  daily_digest_top_n_pnl: 10
+  daily_digest_top_n_loss: 10
+  weekly_review_min_strategies: 5
+  monthly_postmortem_min_promotions: 3
+  audit_chain_min_signers: 2
+
+# ============================================================================
+# OVERRIDE POLICY
+# ============================================================================
+override_policy:
+
+  risk_veto_override:
+    requires_clearance: 3
+    requires_cosigns: ["MUMS-C-M-01 RiskPortfolio", "MUMS-C-M-02 ComplianceSecurity"]
+    max_override_per_day: 3
+    cooldown_minutes: 60
+    auto_revert_after_hours: 24
+
+  kill_switch_disengage:
+    requires_clearance: 3
+    requires_cosigns: ["MUMS-C-M-06 ExecutionDesk", "MUMS-C-M-01 RiskPortfolio", "MUMS-C-M-02 ComplianceSecurity"]
+    blast_radius_required: true
+    default_risk_mode_after: "gated-live"   # never auto-return to fully live

@@ -1,0 +1,694 @@
+# MuM's Capability Bundles
+# Multiple-unified-Master'Swarm / Megalodon planning artifact
+# Scope: concept-level, importer-adjacent policy file; no secrets, no live endpoints.
+# Source baseline: MUMS_MCP_TOOL_DISTRIBUTION_ANALYSIS.md
+
+schema_version: 0.1.0
+artifact: MUMS_CAPABILITY_BUNDLES
+status: concept
+created_for: shizoai-react/assets/megalodon
+purpose: >-
+  Define machine-readable capability bundles before creating the 321-agent MuM's roster.
+  Agents receive bundles, not raw global MCP tool lists. Tool rights are resolved by the
+  active crew context, owner rules, and side-effect class.
+
+numerology_model:
+  name: "3-6-9 torus operating model"
+  # 2026-07-26: 27 -> 45 crew expansion (Helge TODO_MUMS_UPDATE45.md v0.3).
+  # 321 agents is the hard cap; 27 -> 45 crews = more fractal abstraction.
+  # Same 321 agents x 3 max activations = 963 slots. No new agents.
+  expansion_version: "v0.3-megalodon-45-gold"
+  gold_audit:
+    invariants_pass_required: 16
+    invariants_warn_allowed: 0
+    invariants_fail_allowed: 0
+    kb_coverage: 91
+    tool_redistribution_count: 12
+    audit_chain_table: created
+    schedule_table: created
+    per_crew_role_tracking: enabled
+  expansion_date: "2026-07-26"
+  expansion_plan_doc: "TODO_MUMS_UPDATE45.md"
+  spheres:
+    - id: 3
+      name: "Raum / Data Plane"
+      meaning: "Observe, search, ingest, index, retrieve, sense the field."
+      default_side_effect: read_only
+    - id: 6
+      name: "Work-Bewusstsein / Reasoning Plane"
+      meaning: "Forecast, simulate, backtest, reason, compare, decide candidates."
+      default_side_effect: simulation_or_append_only
+    - id: 9
+      name: "Natur-Zeit-Kausalität / Action Plane"
+      meaning: "Actions that change markets, bots, venues, accounts, crews, or cockpit state."
+      default_side_effect: gated_mutation
+  home_agents_target: 321
+  max_activations_per_agent: 3
+  activation_slots_target: 963
+  super_crews_target: 45  # 2026-07-26: expanded 27 -> 45 (TODO_MUMS_UPDATE45.md v0.3)
+  rule: >-
+    Cross-crew activation is allowed; cross-tool privilege is not inherited. The same agent may
+    appear in up to three crews, but its effective capability set is the intersection of agent
+    bundles, crew role, active task policy, and owner/veto chain.
+
+side_effect_classes:
+  R0_read_only:
+    description: "Read/search/query/status/list/get operations. No state mutation."
+    default_allowed_for_research: true
+    examples: [get_current_price, get_historical_candles, query_loki_logs, search, list_personas]
+  R1_analysis_compute:
+    description: "Pure calculation, quant analysis, simulation, deterministic scoring."
+    default_allowed_for_research: true
+    examples: [price_option_black_scholes, calculate_portfolio_var, detect_market_regime]
+  R2_append_only:
+    description: "Append audit/journal/feedback/log entries without changing execution state."
+    default_allowed_for_research: false
+    examples: [write_knowledge_wiki, akel_record_feedback, memory_store]
+  R3_state_write:
+    description: "Create/update/delete non-market state: bubbles, dashboards, workflows, crews, room metadata."
+    default_allowed_for_research: false
+    examples: [bubble_create, nodes_save, update_dashboard, create_room]
+  R4_execution_market:
+    description: "Market-near execution: place/execute/cancel/close/modify orders or bots."
+    default_allowed_for_research: false
+    examples: [place_smart_order, execute_twap_order, broker_order, close_tradfi_position]
+  R5_admin_shell_or_system:
+    description: "Shell, agent control, MCP publishing, plugin/config/admin operations. Human/operator only."
+    default_allowed_for_research: false
+    examples: [agent_shell, hermes_execute, mqtt_publish, create_incident]
+
+absolute_denies_for_research_agents:
+  verbs:
+    - place_*
+    - execute_*
+    - cancel_*
+    - close_*
+    - modify_*
+    - switch_*
+    - create_*
+    - update_*
+    - delete_*
+    - broker_order
+    - broker_cancel
+    - mqtt_publish
+    - route_via_private_mempool
+    - hermes_execute
+    - agent_shell
+  notes:
+    - "create/list exceptions must be explicit per bundle; e.g. list_* is read-only, create_incident is not."
+    - "ShizoAI crew/agent mutation is admin-only even though it is not market execution."
+
+orchestration_model:
+  hermes_external_orchestrator:
+    role: "outer meta-orchestrator"
+    allowed_intent:
+      - schedule_shizoai_crews
+      - request_final_evaluations
+      - compare_cross_crew_outputs
+      - manage_mums_skill_sheets
+      - initiate_emergency_stop_if_policy_chain_fails
+    forbidden_intent:
+      - day_trade_directly
+      - bypass_shizoai_engine
+      - bypass_tradeus_risk_or_compliance_veto
+      - let_research_agents_call_live_execution_tools
+    normal_flow:
+      - "Hermes schedules or triggers ShizoAI crews."
+      - "ShizoAI assigns work to MuM's crews and agents."
+      - "Akel, RSSHub, SearXNG, Terra, QuantLib, Spherion, Grafana, Matrix contribute evidence."
+      - "Tradeus/Hummingbot/MT5/Broker execution occurs only through gated ExecutionDesk handoff."
+      - "Hermes receives summaries, final scorecards, exceptions, and emergency alerts."
+    emergency_flow:
+      - "RiskPortfolio or ComplianceSecurity emits hard veto / kill-switch condition."
+      - "ExecutionDesk attempts graceful stop/cancel/flatten via approved tools."
+      - "If ShizoAI/ExecutionDesk is unavailable, Hermes may invoke the emergency stop skill sheet."
+      - "Every emergency action must be journaled to Matrix/Spherion/Audit after the fact."
+  shizoai_engine:
+    role: "primary swarm runtime and crew/task router"
+    owns:
+      - crew_activation
+      - task_assignment
+      - importer_templates
+      - intra_swarm_context
+    does_not_own:
+      - direct_wallet_or_broker_authority_without_executiondesk
+      - risk_veto_override
+      - compliance_veto_override
+  tradeus_engine:
+    role: "main trading MCP and risk/execution cockpit"
+    owns:
+      - market_data
+      - risk_calculation
+      - execution_wrappers
+      - hummingbot_gateway_wrappers
+      - tradfi_mt5_wrappers
+  hummingbot_engine:
+    role: "bot/strategy execution substrate controlled through Tradeus/Hummingbot owner crews"
+  akel_engine:
+    role: "forecast/fusion/signal engine; never direct execution owner"
+  rsshub_engine:
+    role: "news/intel ingestion source; never execution owner"
+
+approval_chains:
+  live_market_execution:
+    required_sequence:
+      - signal_or_hypothesis_id
+      - evidence_bundle_reference
+      - backtest_or_paper_reference
+      - riskportfolio_validation
+      - compliancesecurity_validation
+      - executiondesk_ticket
+      - audit_append
+    veto_crews: [RiskPortfolio, ComplianceSecurity, HermesEmergencyOperator]
+    owner_crew: ExecutionDesk
+  bot_control:
+    required_sequence:
+      - bot_state_snapshot
+      - riskportfolio_validation
+      - executiondesk_ticket
+      - audit_append
+    owner_crew: ExecutionDesk
+  crew_mutation:
+    required_sequence:
+      - importer_diff
+      - validator_pass
+      - swarmadmin_approval
+      - audit_append
+    owner_crew: SwarmAdminImporter
+  memory_write:
+    required_sequence:
+      - source_reference
+      - retention_class
+      - memorycartographer_or_journalaudit_owner
+    owner_crews: [MemoryCartographer, JournalAudit]
+
+
+research_material_pipeline:
+  owner_crew: ResearchMaterialFactory
+  purpose: >-
+    Expand the research substrate beyond live feeds: bulk-download reports, filings,
+    PDFs, screenshots, datasets and image-heavy research artifacts; archive raw files;
+    extract/OCR/vision metadata; index into Elasticsearch; link summaries into Spherion.
+  current_sources:
+    - rsshub
+    - searxng
+    - minio
+    - elasticsearch
+    - spherion
+    - postgresql
+  planned_sources:
+    - downloader-mcp
+    - browsermcp-batch-crawler
+    - document-ocr-worker
+    - image-metadata-reader
+  material_flow:
+    - discover_urls_via_rsshub_or_searxng
+    - download_raw_artifacts_to_minio
+    - extract_text_images_tables_metadata
+    - index_chunks_and_metadata_to_elasticsearch
+    - write_evidence_graph_links_to_spherion
+    - handoff_curated_evidence_to_research_or_risk_crews
+  guardrails:
+    - "No live execution tools in this crew."
+    - "Bulk crawls require scope, rate limit, and storage budget."
+    - "Elastic delete/update/index is owner-only; normal researchers get read-only search."
+    - "Downloaded material must preserve source URL, retrieval time, hash, license/terms note if available."
+
+bundles:
+  B00_market_read:
+    sphere: 3
+    plane: data
+    label: "Market, news, search and observability read surface"
+    side_effect_class: [R0_read_only, R1_analysis_compute]
+    primary_owner_crews: [MarketDataCrew, TechnicalCharting]
+    allowed_consumer_crews:
+      - TechnicalCharting
+      - CryptoResearch
+      - ForexMacroResearch
+      - MacroResearch
+      - MarketDataCrew
+      - StrategyBacktest
+      - RiskPortfolio
+      - TradeDeskOrchestrator
+      - HermesExternalOrchestrator
+    tool_sources:
+      tradeus:
+        categories: [market_data, infrastructure]
+        allow: [get_current_price, get_historical_candles, analyze_orderbook_imbalance, check_system_status, get_full_market_setup, get_stored_data_summary]
+        deny: [ingest_historical_data]
+      searxng:
+        allow: [search, search_by_category, search_on_engines, web_url_read]
+      rsshub:
+        allow_patterns: [list_*, get_*, read_*, search_*, fetch_*]
+        deny_patterns: [create_*, update_*, delete_*]
+      elasticsearch:
+        allow_patterns: [search_*, query_*, get_*, list_*]
+        deny_patterns: [index_*, bulk_*, delete_*, update_*]
+        note: "read-only access to indexed corpus, OCR text, image metadata and file-analysis results"
+      downloader_planned:
+        allow_patterns: [status_*, list_jobs, get_job, preview_scope]
+        deny_patterns: [download_*, crawl_*, mirror_*, archive_*]
+      grafana:
+        allow_patterns: [query_*, list_*, get_*, search_*, check_datasources_health, generate_deeplink]
+        deny_patterns: [create_*, update_*, delete_*, install_*, alerting_manage_rules]
+    write_policy: none
+    handoff_to: [B04_backtest_paper, B08_risk_veto]
+
+  B01_sentiment_read:
+    sphere: 3
+    plane: data
+    label: "Social, news, whale, retail and macro sentiment read surface"
+    side_effect_class: [R0_read_only, R1_analysis_compute]
+    primary_owner_crews: [SentimentIntelligence, NewsDesk]
+    allowed_consumer_crews: [CryptoResearch, ForexMacroResearch, MacroResearch, StrategyBacktest, RiskPortfolio, TradeDeskOrchestrator]
+    tool_sources:
+      tradeus:
+        categories: [sentiment, social_sentiment, onchain, external]
+        allow:
+          - check_retail_sentiment
+          - analyze_combined_sentiment
+          - get_alpha_score
+          - compare_tokens
+          - analyze_google_trends
+          - analyze_news_sentiment
+          - analyze_reddit_sentiment
+          - analyze_twitter_sentiment
+          - analyze_whale_movements
+          - scan_pending_whales
+          - check_contract_mempool_traffic
+          - check_fear_and_greed
+          - read_knowledge_wiki
+          - list_wiki_topics
+        deny: [whale_alert, write_knowledge_wiki]
+      trading_mcp_geopolitical:
+        allow: [geo_browse, geo_events, geo_maritime]
+      rsshub:
+        allow_patterns: [list_*, get_*, read_*, search_*, fetch_*]
+      searxng:
+        allow: [search, search_by_category, search_on_engines, web_url_read]
+    write_policy: none
+    handoff_to: [B02_quant_read, B04_backtest_paper, B08_risk_veto]
+
+  B02_quant_read:
+    sphere: 6
+    plane: reasoning
+    label: "Quant, options, regime, risk math and portfolio analytics"
+    side_effect_class: [R0_read_only, R1_analysis_compute]
+    primary_owner_crews: [QuantResearch, RiskModeling]
+    allowed_consumer_crews: [StrategyBacktest, TechnicalCharting, RiskPortfolio, OptionsQuant, TradeDeskOrchestrator]
+    tool_sources:
+      trading_mcp_quantlib:
+        allow_patterns: [ql_*]
+        allow_examples: [ql_discount_factor, ql_forward_rate, ql_asian_option_price, ql_heston_price_european, ql_var_historical, ql_portfolio_optimize]
+        deny_patterns: []
+      tradeus:
+        categories: [analysis, options, regime, risk, wallet_manager, yield_farming]
+        allow:
+          - analyze_dynamic_trend
+          - check_mtf_alignment
+          - calculate_stat_arb
+          - run_strategy_backtest
+          - get_top_historical_strategies
+          - price_option_black_scholes
+          - calculate_greens
+          - get_options_chain
+          - analyze_covered_call
+          - suggest_options_strategy
+          - detect_market_regime
+          - get_current_regime_confidence
+          - list_available_regimes
+          - validate_trade_risk
+          - calculate_dynamic_stop_loss
+          - calculate_optimal_position_size
+          - scan_for_flash_crash
+          - calculate_portfolio_var
+          - calculate_wallet_risk
+          - calculate_impermanent_loss
+          - get_pool_composition
+          - estimate_yield_farming_returns
+          - scan_yield_opportunities
+        deny:
+          - record_trade_pnl
+          - initialize_circuit_breaker
+          - manual_circuit_reset
+    write_policy: none
+    handoff_to: [B04_backtest_paper, B08_risk_veto]
+
+  B03_akel_forecast:
+    sphere: 6
+    plane: reasoning
+    label: "Akel forecast, causal mesh and predictive signal ingestion"
+    side_effect_class: [R0_read_only, R1_analysis_compute, R2_append_only]
+    primary_owner_crews: [AkelForecast, CausalMesh]
+    allowed_consumer_crews: [TradeDeskOrchestrator, StrategyBacktest, RiskPortfolio, TechnicalCharting, CryptoResearch]
+    tool_sources:
+      akel:
+        allow_patterns: [list_*, get_*, query_*, read_*, forecast_*, signal_*, predict_*]
+        deny_patterns: [execute_*, trade_*, place_*, cancel_*, delete_*]
+      trading_mcp_personas:
+        allow: [akel_list_signals, akel_list_forecasts, analyze, compare, list_personas]
+        append_only: [akel_record_feedback]
+        deny: [activate_persona]
+      terra:
+        allow: [mesh_predict, get_predictions, get_metrics, compare_with_baseline, get_run_status, get_run_logs]
+        deny: [register_predictor, validate_predictor, schedule_prediction, add_provider, remove_provider, run_bricks]
+    write_policy: append_only_feedback_by_owner
+    handoff_to: [B04_backtest_paper, B08_risk_veto]
+
+  B04_backtest_paper:
+    sphere: 6
+    plane: reasoning
+    label: "Backtest, paper venue, arena and strategy workflow sandbox"
+    side_effect_class: [R0_read_only, R1_analysis_compute, R2_append_only, R3_state_write]
+    primary_owner_crews: [StrategyBacktest, PaperArena, StrategyLab]
+    allowed_consumer_crews: [TradeDeskOrchestrator, RiskPortfolio, QuantResearch, TechnicalCharting]
+    tool_sources:
+      tradeus:
+        allow:
+          - run_strategy_backtest
+          - backtest_options_strategy
+          - optimize_strategy_parameters
+          - ingest_historical_data
+          - get_stored_data_summary
+        deny_patterns: [place_*, execute_*, cancel_*, close_*, modify_*, switch_*]
+      trading_mcp_alphaarena:
+        allow: [arena_list_competitions, arena_list_bots, arena_get_leaderboard]
+        owner_only: [arena_create_competition, arena_register_bot, arena_start_competition]
+      trading_mcp_papervenue:
+        allow: [list_markets, snapshot, get_positions, get_pnl]
+        owner_only: [place_order, cancel_order]
+        deny_patterns: [live_*, real_*, broker_order, broker_cancel]
+      trading_mcp_nodeeditor:
+        allow: [nodes_workflows, nodes_get, nodes_runs]
+        owner_only: [nodes_save, nodes_replay, nodes_delete]
+      terra:
+        allow_patterns: [run_backtest, get_*, list_*, compare_*, validate_*]
+        deny_patterns: [force_*, promote_*, deploy_*]
+    write_policy: sandbox_only
+    handoff_to: [B08_risk_veto, B07_execution_live]
+
+  B05_memory_read:
+    sphere: 3
+    plane: data
+    label: "Spherion/MinIO/PostgreSQL knowledge and audit retrieval"
+    side_effect_class: [R0_read_only]
+    primary_owner_crews: [MemoryCartographer, JournalAudit]
+    allowed_consumer_crews: [all_research_crews, TradeDeskOrchestrator, RiskPortfolio, HermesExternalOrchestrator]
+    tool_sources:
+      spherion:
+        allow:
+          - galaxy_list
+          - galaxy_get
+          - galaxy_get_verse
+          - galaxy_stats
+          - bubble_get
+          - bubble_list
+          - bubble_list_by_type
+          - link_get
+          - link_list_by_source
+          - memory_recent
+          - memory_search
+          - search
+          - search_advanced
+          - search_semantic
+          - get_connected_bubbles
+          - get_bubbles_in_radius
+          - get_orbit_position
+          - stats
+          - services_status
+        deny_patterns: [create_*, update_*, delete_*, bubble_create, bubble_update, bubble_delete, bubble_link, galaxy_create, galaxy_delete, galaxy_share]
+      minio:
+        allow_patterns: [get_*, list_*, stat_*, read_*]
+        deny_patterns: [put_*, delete_*, copy_*, move_*]
+      postgresql:
+        allow_patterns: [select_*, query_readonly, list_*, describe_*]
+        deny_patterns: [insert_*, update_*, delete_*, execute_sql, drop_*, alter_*]
+    write_policy: none
+    handoff_to: [B06_memory_write]
+
+  B06_memory_write:
+    sphere: 6
+    plane: reasoning
+    label: "Append/archive/update memory, journal, evidence graph and knowledge artifacts"
+    side_effect_class: [R2_append_only, R3_state_write]
+    primary_owner_crews: [MemoryCartographer, JournalAudit, DataOps]
+    allowed_consumer_crews: [TradeDeskOrchestrator, StrategyBacktest, RiskPortfolio, ComplianceSecurity, HermesExternalOrchestrator]
+    tool_sources:
+      spherion:
+        owner_only:
+          - memory_store
+          - bubble_create
+          - bubble_update
+          - bubble_link
+          - link_create
+          - galaxy_create_snapshot
+        deny: [bubble_delete, galaxy_delete]
+      minio:
+        owner_only_patterns: [put_*, upload_*, copy_*]
+        deny_patterns: [delete_*, wipe_*, lifecycle_*]
+      elasticsearch:
+        owner_only_patterns: [index_*, bulk_*, ingest_*]
+        deny_patterns: [delete_*, wipe_*, drop_*]
+      downloader_planned:
+        owner_only_patterns: [download_*, crawl_*, mirror_*, archive_*]
+        deny_patterns: [delete_*, destructive_*]
+      tradeus_external_wiki:
+        owner_only: [write_knowledge_wiki]
+        allow: [read_knowledge_wiki, list_wiki_topics]
+      postgresql:
+        owner_only_patterns: [insert_audit_*, insert_journal_*, upsert_evidence_*]
+        deny_patterns: [drop_*, alter_*, truncate_*, delete_*]
+    write_policy: append_or_snapshot_preferred
+    handoff_to: [B10_cockpit_comm]
+
+  B07_execution_live:
+    sphere: 9
+    plane: action
+    label: "Live execution, broker, DEX, CEX, MT5 and bot control"
+    side_effect_class: [R4_execution_market]
+    primary_owner_crews: [ExecutionDesk]
+    allowed_consumer_crews: [ExecutionDesk]
+    requires_approval_chain: live_market_execution
+    tool_sources:
+      tradeus_execution:
+        owner_only:
+          - place_smart_order
+          - execute_twap_strategy
+          - execute_twap_order
+          - execute_vwap_order
+          - execute_cross_exchange_arbitrage
+          - execute_dex_web3_swap
+          - execute_crosschain_swap
+          - execute_funding_arbitrage
+          - cancel_execution_order
+        read_allowed: [calculate_best_execution_route, get_execution_quality_report, list_active_execution_orders]
+      tradeus_tradfi:
+        owner_only: [execute_tradfi_order, modify_tradfi_position, close_tradfi_position, switch_tradfi_account]
+        read_allowed: [get_tradfi_account_state, get_tradfi_positions, get_tradfi_candles, list_tradfi_symbols]
+      trading_mcp_broker:
+        owner_only: [broker_order, broker_cancel]
+        read_allowed: [broker_list, broker_account, broker_positions]
+      hummingbot:
+        owner_only_patterns: [start_*, stop_*, create_*, cancel_*, execute_*, mqtt_publish]
+        read_allowed:
+          - hummingbot_status
+          - hummingbot_market_snapshot
+          - hummingbot_get_price
+          - hummingbot_active_bots
+          - hummingbot_list_portfolio
+          - hummingbot_portfolio_value_usd
+          - hummingbot_trade_history
+      mqtt_bridge:
+        owner_only: [mqtt_publish]
+        read_allowed: [mqtt_health, mqtt_recent_events, mqtt_tail]
+    write_policy: owner_only_with_risk_and_compliance_veto
+    emergency_stop_allowed_for: [ExecutionDesk, HermesEmergencyOperator]
+    handoff_to: [B06_memory_write, B10_cockpit_comm]
+
+  B08_risk_veto:
+    sphere: 9
+    plane: action
+    label: "Risk validation, limits, circuit breaker and veto authority"
+    side_effect_class: [R1_analysis_compute, R2_append_only, R3_state_write]
+    primary_owner_crews: [RiskPortfolio]
+    allowed_consumer_crews: [RiskPortfolio, TradeDeskOrchestrator, ExecutionDesk, ComplianceSecurity, HermesExternalOrchestrator]
+    tool_sources:
+      tradeus_risk:
+        allow:
+          - validate_trade_risk
+          - validate_position_limit
+          - calculate_dynamic_stop_loss
+          - calculate_optimal_position_size
+          - calculate_portfolio_var
+          - calculate_wallet_risk
+          - scan_for_flash_crash
+          - check_circuit_status
+        owner_only_mutations:
+          - initialize_circuit_breaker
+          - record_trade_pnl
+          - manual_circuit_reset
+      grafana:
+        allow_patterns: [query_*, list_*, get_*, check_*]
+        owner_only_patterns: [create_annotation, update_annotation]
+        deny_patterns: [create_incident, alerting_manage_rules, update_dashboard]
+      wallet_manager:
+        allow: [get_wallet_balance, get_wallet_portfolio, get_token_balance, get_transaction_history, calculate_wallet_risk]
+    write_policy: veto_and_risk_state_only
+    can_veto: [B07_execution_live, B04_backtest_paper, B11_swarm_admin]
+    cannot_do: [place_orders, override_compliance, run_shell]
+
+  B09_compliance_security:
+    sphere: 9
+    plane: action
+    label: "Compliance, MEV/security, policy checks and kill-switch guardrails"
+    side_effect_class: [R0_read_only, R1_analysis_compute, R2_append_only, R3_state_write]
+    primary_owner_crews: [ComplianceSecurity, MEVSecurity]
+    allowed_consumer_crews: [ComplianceSecurity, RiskPortfolio, ExecutionDesk, TradeDeskOrchestrator, HermesExternalOrchestrator]
+    tool_sources:
+      tradeus_mev_protection:
+        allow:
+          - scan_for_sandwich_attacks
+          - get_gas_price_estimate
+          - simulate_transaction_outcome
+          - check_contract_mempool_traffic
+        owner_only: [route_via_private_mempool]
+      grafana_incident_observability:
+        allow_patterns: [get_*, list_*, query_*, check_*]
+        owner_only: [create_annotation]
+        human_confirm_required: [create_incident, alerting_manage_rules, install_plugin]
+      policy_memory:
+        allow: [read_knowledge_wiki, list_wiki_topics]
+        owner_only: [write_knowledge_wiki]
+    write_policy: policy_append_or_human_confirmed_incident_only
+    can_veto: [B07_execution_live, B11_swarm_admin]
+    cannot_do: [normal_order_routing, risk_override]
+
+  B10_cockpit_comm:
+    sphere: 9
+    plane: action
+    label: "Matrix, voicebox and human cockpit communication"
+    side_effect_class: [R0_read_only, R2_append_only, R3_state_write]
+    primary_owner_crews: [CockpitComms]
+    allowed_consumer_crews: [TradeDeskOrchestrator, RiskPortfolio, ComplianceSecurity, ExecutionDesk, HermesExternalOrchestrator]
+    tool_sources:
+      matrix_synapse:
+        allow:
+          - get_my_profile
+          - list_joined_rooms
+          - get_room_info
+          - get_room_members
+          - get_room_messages
+          - get_messages_by_date
+          - get_notification_counts
+          - get_direct_messages
+          - identify_active_users
+        owner_only:
+          - send_message
+          - send_direct_message
+          - create_room
+          - invite_user
+          - join_room
+          - leave_room
+          - set_room_name
+          - set_room_topic
+      voicebox:
+        allow_patterns: [transcribe_*, synthesize_*, speak_*, status_*]
+        deny_patterns: [execute_*, trade_*, shell_*]
+    write_policy: cockpit_only_never_trading_authority
+    notes:
+      - "Chat command is not execution approval by itself. It only creates an intent/evidence item."
+      - "Emergency messages should include risk ticket, execution ticket, and audit reference when available."
+
+  B11_swarm_admin:
+    sphere: 6
+    plane: reasoning_admin
+    label: "ShizoAI importer, crew/agent/task templates and Hermes meta-management"
+    side_effect_class: [R0_read_only, R3_state_write, R5_admin_shell_or_system]
+    primary_owner_crews: [SwarmAdminImporter]
+    allowed_consumer_crews: [SwarmAdminImporter, HermesExternalOrchestrator]
+    tool_sources:
+      shizoai:
+        allow_patterns: [list_*, get_*, search_*, validate_*, preview_*]
+        owner_only_patterns: [create_*, update_*, delete_*, import_*, seed_*, activate_*]
+      hermes_agent:
+        allow: [agent_status, gateway_health, agent_list_models, agent_list_sessions, agent_get_session]
+        owner_only: [agent_chat, agent_set_primary_model]
+        human_admin_only: [agent_shell, hermes_execute]
+      dify_mcphub_admin_context:
+        allow_patterns: [list_*, get_*, status_*, health_*]
+        owner_only_patterns: [create_*, update_*, delete_*, install_*, configure_*]
+    write_policy: importer_only_after_validator_pass
+    cannot_do:
+      - live_market_execution
+      - direct_broker_order
+      - risk_veto_override
+      - compliance_veto_override
+    handoff_to: [B05_memory_read, B06_memory_write, B10_cockpit_comm]
+
+crew_archetype_defaults:
+  research_reader:
+    allowed_bundles: [B00_market_read, B01_sentiment_read, B02_quant_read, B05_memory_read]
+    forbidden_bundles: [B07_execution_live, B11_swarm_admin]
+  forecast_reasoner:
+    allowed_bundles: [B00_market_read, B02_quant_read, B03_akel_forecast, B05_memory_read]
+    forbidden_bundles: [B07_execution_live]
+  strategy_sandbox:
+    allowed_bundles: [B00_market_read, B02_quant_read, B03_akel_forecast, B04_backtest_paper, B05_memory_read, B06_memory_write]
+    forbidden_bundles: [B07_execution_live]
+  execution_operator:
+    allowed_bundles: [B00_market_read, B02_quant_read, B04_backtest_paper, B07_execution_live, B08_risk_veto, B09_compliance_security, B10_cockpit_comm]
+    required_veto_bundles: [B08_risk_veto, B09_compliance_security]
+  risk_veto_operator:
+    allowed_bundles: [B00_market_read, B02_quant_read, B05_memory_read, B08_risk_veto, B09_compliance_security, B10_cockpit_comm]
+    forbidden_bundles: [B07_execution_live]
+  swarm_admin_operator:
+    allowed_bundles: [B05_memory_read, B06_memory_write, B10_cockpit_comm, B11_swarm_admin]
+    forbidden_bundles: [B07_execution_live]
+
+agent_assignment_rules:
+  max_primary_bundles_per_home_agent: 1
+  max_secondary_bundles_per_home_agent: 2
+  max_total_bundles_per_active_context: 3
+  default_research_policy: read_only
+  bundle_resolution_order:
+    - absolute_denies
+    - crew_context_policy
+    - primary_bundle
+    - secondary_bundles
+    - side_effect_class_gate
+    - approval_chain
+  notes:
+    - "If a tool appears in multiple bundles, the stricter side-effect class wins."
+    - "Owner-only means the active crew must be the owner crew, not merely an agent's home crew."
+    - "Unknown tools default to denied until added to MUMS_TOOL_OWNERSHIP_MATRIX.csv."
+
+next_artifacts:
+  - file: MUMS_TOOL_OWNERSHIP_MATRIX.csv
+    depends_on: MUMS_CAPABILITY_BUNDLES.yaml
+    purpose: "Map server/tool-category/tool-pattern to bundle, owner crew, side-effect class, duplicate policy and approval chain."
+  - file: MUMS_AGENT_ROSTER_PLAN.md
+    depends_on: MUMS_TOOL_OWNERSHIP_MATRIX.csv
+    purpose: "Create the 321 home-agent roster and 963 activation-slot plan without raw tool explosion."
+  - file: MUMS_HERMES_SKILL_SHEETS_PLAN.md
+    depends_on: MUMS_AGENT_ROSTER_PLAN.md
+    purpose: "Define Hermes-side skill sheets for scheduling, scorecard evaluation and emergency stop orchestration."
+
+verification_policy:
+  yaml_must_parse: true
+  bundle_count_must_equal: 12
+  required_bundle_ids:
+    - B00_market_read
+    - B01_sentiment_read
+    - B02_quant_read
+    - B03_akel_forecast
+    - B04_backtest_paper
+    - B05_memory_read
+    - B06_memory_write
+    - B07_execution_live
+    - B08_risk_veto
+    - B09_compliance_security
+    - B10_cockpit_comm
+    - B11_swarm_admin
+  no_live_container_changes: true
+  no_compose_changes: true
+  no_secrets: true

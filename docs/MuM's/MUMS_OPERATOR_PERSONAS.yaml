@@ -1,0 +1,253 @@
+# MuM's Operator Personas
+# Multiple-unified-Master'Swarm / Megalodon planning artifact
+
+# Operator persona definitions for Hermes. Each persona bundles:
+#   - schedule cadence
+#   - escalation thresholds
+#   - quiet hours
+#   - override keywords
+#   - daily rhythm expectations
+# Operator can switch persona via: mums-quiet-hours --persona=<name>
+
+schema_version: 0.1.0
+artifact: MUMS_OPERATOR_PERSONAS
+status: concept
+created_for: shizoai-react/assets/megalodon
+default_persona: "quiet"
+
+# ============================================================================
+# PERSONAS
+# ============================================================================
+personas:
+
+  # --------------------------------------------------------------------------
+  # Quiet Operator (DEFAULT)
+  # Read-only, low-frequency, max autonomy for swarm.
+  # --------------------------------------------------------------------------
+  quiet:
+    label: "Quiet Operator"
+    description: "Default persona. Read morning brief + weekly review only."
+    schedule_overrides:
+      mums_daily_digest: { cron: "30 8 * * 1-5" }            # no change
+      mums_weekly_strategy: { cron: "0 10 * * 6" }           # no change
+      mums_monthly_postmortem: { cron: "0 10 * * SUN#1" }   # no change
+      mums_intraday_execution_health: { enabled: false }    # disabled
+      mums_market_close_pnl: { enabled: false }             # disabled
+      mums_rhythm_summary: { cron: "0 */12 * * *" }          # every 12h instead of 6h
+      mums_llm_budget: { cron: "0 */12 * * *" }             # every 12h
+    escalation:
+      max_level_quiet_hours: 2
+      max_level_active_hours: 3
+      auto_pause_at_level: 4
+      kill_switch_at_level: 5
+    quiet_hours:
+      weekday: { start: "22:00", end: "07:00", tz: "Europe/Berlin" }
+      weekend: { start: "00:00", end: "00:00", tz: "Europe/Berlin" }
+      holidays: ["01-01", "12-24", "12-25", "12-31"]
+    override_keyword: "MUM-STOP"
+    override_keywords_alt: ["MUM HALT", "STOP ALLES", "MAMA STOP"]
+    daily_rhythm:
+      - "read mums-daily-digest after 09:00 weekdays"
+      - "do NOT poll mums-status more than 1x per day"
+      - "react only to Level >= 2 escalations"
+    weekly_rhythm:
+      - "review mums-weekly-strategy on Saturday morning"
+      - "decide on promotion candidates"
+    monthly_rhythm:
+      - "review mums-monthly-postmortem on first Sunday"
+      - "approve roster / KB changes"
+    digest_target_room: "!mums-digest:o0rb"
+    incident_target_room: "!mums-incident-{date}:o0rb"
+    default_risk_mode: "paper-only"
+    telegram_enabled: false
+    email_enabled: false
+    audit_redaction_override: false
+    preferences:
+      language: "de"
+      currency: "EUR"
+      prefer_email_digest: true
+
+  # --------------------------------------------------------------------------
+  # Active Operator
+  # Mid-frequency, takes more action, periodic check-ins.
+  # --------------------------------------------------------------------------
+  active:
+    label: "Active Operator"
+    description: "Mid-frequency persona. 3 daily digests + weekly review."
+    schedule_overrides:
+      mums_daily_digest:
+        - { cron: "30 8 * * 1-5" }    # morning
+        - { cron: "30 12 * * 1-5" }   # midday
+        - { cron: "30 17 * * 1-5" }   # eod
+      mums_intraday_execution_health: { cron: "*/60 9-17 * * 1-5" }  # hourly
+      mums_market_close_pnl: { cron: "30 17 * * 1-5" }       # enabled
+      mums_weekly_strategy: { cron: "0 10 * * 6" }
+      mums_monthly_postmortem: { cron: "0 10 * * SUN#1" }
+      mums_rhythm_summary: { cron: "0 */6 * * *" }
+      mums_llm_budget: { cron: "0 */6 * * *" }
+    escalation:
+      max_level_quiet_hours: 3
+      max_level_active_hours: 4
+      auto_pause_at_level: 4
+      kill_switch_at_level: 5
+    quiet_hours:
+      weekday: { start: "23:00", end: "06:00", tz: "Europe/Berlin" }
+      weekend: { start: "00:00", end: "10:00", tz: "Europe/Berlin" }
+      holidays: ["01-01", "12-25"]
+    override_keyword: "MUM-STOP"
+    override_keywords_alt: ["MUM HALT", "STOP ALLES", "MAMA STOP"]
+    daily_rhythm:
+      - "read 3 daily digests (08:30, 12:30, 17:30)"
+      - "poll mums-status 2-3x per day"
+      - "react to Level >= 2 escalations"
+    weekly_rhythm:
+      - "review mums-weekly-strategy on Saturday morning"
+      - "review mums-trace on 2-3 trades per week"
+      - "consider strategy promotion/demotion"
+    monthly_rhythm:
+      - "review mums-monthly-postmortem on first Sunday"
+      - "approve roster / KB changes"
+      - "review model-tier assignments"
+    digest_target_room: "!mums-digest:o0rb"
+    incident_target_room: "!mums-incident-{date}:o0rb"
+    default_risk_mode: "paper-only"
+    telegram_enabled: true
+    email_enabled: true
+    audit_redaction_override: false
+    preferences:
+      language: "de"
+      currency: "EUR"
+      prefer_email_digest: true
+
+  # --------------------------------------------------------------------------
+  # Crisis Manager
+  # High-frequency, all channels, ready for kill-switch.
+  # --------------------------------------------------------------------------
+  crisis:
+    label: "Crisis Manager"
+    description: "High-frequency persona. Real-time alerts + auto-pause at L3."
+    schedule_overrides:
+      mums_daily_digest: { cron: "*/30 9-17 * * 1-5" }     # every 30 min market hours
+      mums_intraday_execution_health: { cron: "*/5 9-17 * * 1-5" }   # every 5 min
+      mums_market_open_status: { cron: "0 9 * * 1-5" }
+      mums_market_close_pnl: { cron: "30 17 * * 1-5" }
+      mums_rhythm_summary: { cron: "*/30 * * * *" }         # every 30 min
+      mums_llm_budget: { cron: "*/30 * * * *" }
+      mums_storage_budget: { cron: "*/30 * * * *" }
+      mums_data_quality: { cron: "*/5 * * * *" }           # every 5 min
+      mums_weekly_strategy: { cron: "0 10 * * 6" }
+      mums_monthly_postmortem: { cron: "0 10 * * SUN#1" }
+    escalation:
+      max_level_quiet_hours: 4
+      max_level_active_hours: 5
+      auto_pause_at_level: 3
+      kill_switch_at_level: 4
+    quiet_hours:
+      weekday: { enabled: false }   # NO quiet hours in crisis mode
+      weekend: { enabled: false }
+      holidays: []
+    override_keyword: "MUM-STOP"
+    override_keywords_alt: ["MUM HALT", "STOP ALLES", "MAMA STOP", "PANIC"]
+    daily_rhythm:
+      - "continuous monitoring"
+      - "react to Level >= 1 escalations"
+      - "ready to engage kill-switch"
+    weekly_rhythm:
+      - "daily mini-reviews"
+      - "weekly full review"
+    monthly_rhythm:
+      - "weekly reviews during crisis"
+      - "monthly only when stable"
+    digest_target_room: "!mums-digest:o0rb"
+    incident_target_room: "!mums-incident-{date}:o0rb"
+    default_risk_mode: "locked"
+    telegram_enabled: true
+    email_enabled: true
+    audit_redaction_override: false
+    preferences:
+      language: "de"
+      currency: "EUR"
+      prefer_email_digest: false   # prefer real-time Matrix
+      auto_engage_killswitch_on_sev1: true
+
+# ============================================================================
+# KEYWORD SYNONYMS
+# Bilingual support: operator can use German or English.
+# ============================================================================
+keyword_synonyms:
+  en:
+    stop: ["MUM-STOP", "STOP ALL", "MUM HALT", "PANIC"]
+    pause: ["PAUSE-NOW", "PAUSE", "HOLD", "WAIT"]
+    resume: ["RESUME-RISKED", "RESUME", "GO", "CONTINUE"]
+    override_veto: ["OVERRIDE-VETO", "OVERRIDE", "ALLOW"]
+  de:
+    stop: ["MAMA STOP", "STOPP", "HALT", "PANIK"]
+    pause: ["PAUSE", "PAUSE-NOW", "WARTEN", "HALT"]
+    resume: ["WEITER", "RESUME-RISKED", "GO"]
+    override_veto: ["ÜBERSTEUERN", "OVERRIDE-VETO", "ERLAUBEN"]
+
+# ============================================================================
+# PERSONA TRANSITION RULES
+# How operator can move between personas.
+# ============================================================================
+transitions:
+  quiet_to_active:
+    operator_command: "/mums-quiet-hours --persona=active"
+    cooldown_minutes: 0
+    requires_clearance: 1
+    log_to_audit: true
+  quiet_to_crisis:
+    operator_command: "/mums-quiet-hours --persona=crisis"
+    cooldown_minutes: 0
+    requires_clearance: 2
+    log_to_audit: true
+    auto_trigger_on: ["sev1_incident", "kill_switch_auto_engaged"]
+  active_to_crisis:
+    operator_command: "/mums-quiet-hours --persona=crisis"
+    cooldown_minutes: 0
+    requires_clearance: 2
+    log_to_audit: true
+    auto_trigger_on: ["sev1_incident", "kill_switch_auto_engaged"]
+  crisis_to_active:
+    operator_command: "/mums-quiet-hours --persona=active"
+    cooldown_minutes: 60     # wait 1h before de-escalating
+    requires_clearance: 2
+    log_to_audit: true
+  crisis_to_quiet:
+    operator_command: "/mums-quiet-hours --persona=quiet"
+    cooldown_minutes: 240    # wait 4h before de-escalating
+    requires_clearance: 3
+    log_to_audit: true
+
+# ============================================================================
+# PERSONA + RISK MODE MATRIX
+# Which risk_mode each persona starts with.
+# ============================================================================
+risk_mode_matrix:
+  quiet: "paper-only"
+  active: "paper-only"
+  crisis: "locked"
+  upgrade_paths:
+    paper-only_to_gated-live: "requires operator + RiskPortfolio cosign"
+    gated-live_to_locked: "automatic on crisis transition"
+    locked_to_paper-only: "requires operator clearance 3 + M-01 + M-02 cosign"
+
+# ============================================================================
+# ANTI-PATTERN ENFORCEMENT
+# What the operator is FORBIDDEN to do per persona.
+# ============================================================================
+anti_patterns:
+  quiet:
+    - "polling mums-status more than 4x/day"
+    - "running mums-trace for individual trades"
+    - "approving roster changes without blast-radius check"
+    - "asking the swarm for trade ideas"
+    - "manually overriding veto without incident"
+  active:
+    - "approving more than 3 promotion/demotion per week without clearance 2"
+    - "manually editing audit chain"
+    - "running 2+ skill sheets in parallel without cooldown"
+  crisis:
+    - "switching back to quiet persona within 4h of crisis start"
+    - "approving any new promotion during crisis"
+    - "running skill sheets without audit append"

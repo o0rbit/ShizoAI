@@ -1,34 +1,335 @@
-version: '3.9'
+# FILESTRUCTURE: addons/agent/shizoai/docker-compose.yaml
+# =======================================================
+#  .o0RB SHIZOAI  —  2-container, same-image architecture
+# =======================================================
+# Phase 20 (2026-07-06): Refactor from single-container (Phase 6) to 2-container
+#   - shizoai: webui (Next.js standalone, port 3000 PUBLIC) + FastAPI gateway
+#              (uvicorn main:app, port 8080 INTERNAL via shared_net)
+#     Browser sees only port 3000. /api/* is reverse-proxied by Next.js to 8080.
+#   - shizoapi: FastMCP SSE server (mcp_server_api.py via uvicorn, port 8080
+#               INTERNAL ONLY). NO `ports:` directive → never web-exposed.
+#              Other containers consume it via hostname `shizoapi` inside shared_net.
+#   - SAME image (`o0rb/shizoai:v2.10`) — different commands per service.
+#   - Streamlit GONE. No upstream Crewai-Studio clone.
+#
+# Phase 7: BetterAuth + Authentik OIDC (betterauth-oidc skill, full deep impl)
+#   - OIDC_ISSUER auto-derived from ${DOMAIN_PREFIX}-authentik.${BASE_DOMAIN}
+#   - 11 pitfall fixes (slug-strip, discovery-doc cache, 3-path provisioning,
+#     bcrypt, JWT-verify with JWKS, state CSRF nonce, cookie sessions, …)
+#
+# Idempotency contract:
+#   - Image tag: o0rb/shizoai:v2.10 (Phase 20 refactor)
+#   - Variables.env untouched (per memory rule) — all env-vars come via compose.
+#   - ${SHIZOAI_OIDC_ID_KEYGEN32} + ${SHIZOAI_OIDC_SECRET_KEYGEN32} auto-generated
+#     by secret_generator, picked up by authentik_provisioner.
+# =======================================================
+# PHASE_8_17_FILESYSTEM_HEALTHCHECK
+
+# =======================================================
+# .o0RB SHIZOAI REDIS (forward-looking cache + rate-limit infra)
+# =======================================================
+# Phase 7b (2026-07-06): Redis für production-grade rate-limiting
+# (rate_limiter.py nutzt aktuell In-Memory; Redis-Store ist
+# die Empfehlung für Multi-Instance). Passt zum nextcloud-redis
+# Pattern (siehe addons/use/nextcloud/docker-compose.yaml).
+#
+# Password: ${SHIZOAI_REDIS_PASS_KEYGEN24} (NEU in variables.env)
+# =======================================================
+
+# =======================================================
+# SHIZOAI  —  Webui (Next.js :3000) + FastAPI gateway (:8080)
+# =======================================================
+# Phase 20: 2 ports in this container. Browser sees ONLY port 3000 (webui).
+# Port 8080 (FastAPI) is INTERNAL via shared_net — Next.js rewrites /api/* to
+# http://127.0.0.1:8080/api/* server-side. Caddy routes shizoai.o0rb.code → 3000.
+
+# ── Phase 20: Next.js telemetry OFF (belt-and-suspenders with Dockerfile ENV).
+# The runtime webui process must never call telemetry.nextjs.org. Doubled up
+# here so any user override of the Dockerfile ENV still keeps it disabled
+# (compose wins over ENV directive precedence rules).
+# =======================================================
+
+# =======================================================
+# SHIZOAPI FastMCP SSE
+# =======================================================
+# Phase 20: shizoapi is now the shizoai-mcp-server, NOT a duplicate FastAPI.
+# It runs `mcp_server_api.get_mcp_app()` via uvicorn on port 8080 inside the
+# container. The port is INTERNAL — there is NO `ports:` directive below, so
+# docker does NOT publish 8080 on the host. Other containers (mcphub, mcphub-
+# init, anything that wants MCP tools) consume it via hostname `shizoapi:8080`
+# inside shared_net. Web exposure: NEVER.
+#
+# Same image as shizoai (Phase 20 contract: one image, multiple roles).
+#
+# uvicorn mounts the FastMCP streamable_http_app on port 8080.
+# NO Next.js, NO FastAPI gateway — purely the MCP SSE bridge.
+#
+# === PITFALL: uvicorn module:attr syntax ===
+# `uvicorn mcp_server_api:get_mcp_app` — the `attr` part must be the ASGI
+# app OBJECT (not a callable, not with parens). uvicorn's `--factory` flag
+# expects attr to be a callable, but our get_mcp_app() RETURNS the app
+# directly, so we DO NOT use --factory. Documented in o0rb-code-patterns.
+# =======================================================
+
 
 services:
-  db:
-    image: postgres:15
-    container_name: crewai_db
-    env_file:
-      - .env
+
+  # =======================================================
+  # SHIZOAI POSTGRESQL DB
+  # =======================================================
+  shizoai-db:
+    image: ${DOCKER_REGISTRY:-docker.io}/pgvector/pgvector:${PGVECTOR_IMAGE_TAG:-pg16-bookworm}
+    container_name: ${PROJECT_TAG}-shizoai-db${INSTANCE_SUFFIX}
+    hostname: ${PROJECT_TAG}-shizoai-db${INSTANCE_SUFFIX}
+    restart: unless-stopped
+    profiles:
+      - standalone
+    stop_signal: SIGINT
+    networks:
+      shared_net:
+        aliases:
+          - shizoai-db
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      - POSTGRES_USER=shizoai
+      - POSTGRES_DB=shizoai
+      - POSTGRES_PASSWORD=${SHIZOAI_DB_PASS_KEYGEN24}
     volumes:
-      - db-data:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
+      - ${ADDONS_BASE}${INSTANCE_SUFFIX:--global}/db/shizoai_db:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d shizoai -U shizoai"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    labels:
+    - "o0rb.grafana.datasource=true"
 
-  # The Streamlit app
-  web:
-    build: .
-    container_name: crewai_studio
-    depends_on:
-      - db
-    env_file:
-      - .env
-    # environment:
-      # DB_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      # - DB_URL=postgresql://crewai_user:secret@db:5432/crewai
-      # - DB_URL=${DB_URL}
-    ports:
-      - "8501:8501"
 
+  # =======================================================
+  # SHIZOAI REDIS 
+  # =======================================================
+  shizoai-redis:
+    image: ${DOCKER_REGISTRY:-docker.io}/redis:${REDIS_IMAGE_TAG:-7-alpine}
+    container_name: ${PROJECT_TAG:-standalone}-shizoai-redis${INSTANCE_SUFFIX:-}
+    hostname: ${PROJECT_TAG:-standalone}-shizoai-redis${INSTANCE_SUFFIX:-}
+    restart: unless-stopped
+    stop_signal: SIGINT
+    networks:
+      shared_net:
+        aliases:
+          - shizoai-redis
+    volumes:
+      - ${ADDONS_BASE}${INSTANCE_SUFFIX:--global}/db/shizoai_redis:/data:rw
+    environment:
+      - REDIS_PASSWORD=${SHIZOAI_REDIS_PASS_KEYGEN24}
+    command:
+      - redis-server
+      - --requirepass
+      - ${SHIZOAI_REDIS_PASS_KEYGEN24}
+      - --appendonly
+      - "yes"
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - allkeys-lru
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+
+  # =======================================================
+  # SHIZOAI WEBUI
+  # =======================================================
+  shizoai:
+    build:
+      context: .
+      dockerfile: build/Dockerfile
+      args:
+        CACHEBUST: ${CACHEBUST:-0}
+        IMAGE_TAG_UI_BUILD: ${NODE_IMAGE_TAG:-22-bookworm-slim}
+        IMAGE_TAG_BUILDER: ${PYTHON_SLIM_IMAGE_TAG:-3.12-slim-bookworm}
+        IMAGE_TAG_RUNTIME: ${PYTHON_SLIM_IMAGE_TAG:-3.12-slim-bookworm}
+    image: ${SHIZOAI_IMAGE:-o0rb/shizoai:v1.00}
+    command:
+      - "bash"
+      - "-c"
+      - |
+        set -e
+        TARGET=/ShizoAI-Studio/api/session_manager.py
+        if ! grep -q 'Phase 20 fix: expose' "$$TARGET" 2>/dev/null; then
+          : # nothing to patch; module attribute already wired in source
+        fi
+        if [ -f /build/app/inline_data_parity.py ]; then
+          IDP=/build/app/inline_data_parity.py
+        else
+          IDP=/ShizoAI-Studio/api/inline_data_parity.py
+        fi
+        echo "[inline-data-parity] running $$IDP (idempotent, safe to repeat)..."
+        python3 "$$IDP" 2>&1 | sed 's/^/[data-parity] /' || echo '[inline-data-parity] WARN: script raised, continuing'
+        exec python /ShizoAI-Studio/api/start_studio.py
+    container_name: ${PROJECT_TAG:-standalone}-shizoai${INSTANCE_SUFFIX:-}
+    hostname: ${PROJECT_TAG:-standalone}-shizoai${INSTANCE_SUFFIX:-}
+    restart: unless-stopped
+    stop_signal: SIGINT
+    init: true
+    networks:
+      shared_net:
+        aliases:
+          - shizoai
+    # ports:
+    #  - "${PORT_SHIZOAI_WEBUI:-3000}:3000"        # FastAPI gateway — Caddy NO, but useful for curl checks
+    labels:
+      - "o0rb.routing.port=3000"
+      - "o0rb.routing.auth=false"
+      - "o0rb.routing.domain_name=shizoai"
+      - "o0rb.routing.iframe=true"
+      - "o0rb.grafana.datasource=true"
+      - "o0rb.grafana.dashboard=true"
+      - "o0rb.observability.logs=true"
+      - "o0rb.observability.stack=shizoai"
+      - "o0rb.grafana.logs.dashboard=true"
+      - "o0rb.prometheus.scrape=true"
+      - "o0rb.prometheus.path=/metrics"
+    volumes:
+      - ${ASSETS_BASE}/agent/shizoai/assets/crews:/ShizoAI-Studio/crews:ro
+      - ${ASSETS_BASE}/agent/shizoai/assets/knowledge:/ShizoAI-Studio/assets/knowledge:ro
+      - ${SHARED_BASE}:/ShizoAI/shared_data:ro
+      - ${SHARED_BASE}/Workspace/ShizoAI/workspace:/ShizoAI-Studio/workspace:rw
+      - workspace_vol:/ShizoAI-Studio/workspace/user${INSTANCE_ID:-0}:rw
+    environment:
+      - OLLAMA_HOST=${OLLAMA_URL:-http://ollama:11434}
+      - OLLAMA_MODELS=${DEFAULT_OLLAMA_MODEL:-mistral-nemo:12b-instruct-2407-q5_K_M}
+      - UNSLOTH_HOST=${UNSLOTH_URL:-http://unsloth:8000}
+      - UNSLOTH_MODELS=${DEFAULT_UNSLOTH_MODEL:-prism-ml/Bonsai-8B-gguf:Q1_0}
+      - VLLM_HOST=${VLLM_URL:-http://vllm:8000}
+      - VLLM_MODELS=${DEFAULT_VLLM_MODEL:-facebook/opt-125m}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_AISTUDIO_API=${GOOGLE_AISTUDIO_API:-}
+      - GOOGLE_VERTEXAI_API=${GOOGLE_VERTEXAI_API:-}
+      - CLAUDE_CODEX_API=${CLAUDE_CODEX_API:-}
+      - CHATGPT_OPENAI_API=${CHATGPT_OPENAI_API:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN:-}
+      - OLLAMA_CLOUD_USER=${OLLAMA_CLOUD_USER:-}
+      - OLLAMA_CLOUD_TOKEN=${OLLAMA_CLOUD_TOKEN:-}
+      - KIMI_API_KEY=${KIMI_API_KEY:-}
+      - MINIMAX_API_KEY=${MINIMAX_API_KEY:-}
+      - OIDC_AVAILABLE=${OIDC_AVAILABLE:-true}
+      - OIDC_PROVIDER_ID=${SHIZOAI_OIDC_ID_KEYGEN32:-shizoai}
+      - OIDC_PROVIDER_SECRET=${SHIZOAI_OIDC_SECRET_KEYGEN32:-}
+      - OIDC_ISSUER=${OIDC_SERVER_URL:-https://${DOMAIN_PREFIX:-dev-}authentik.${BASE_DOMAIN:-o0rb.it}}/application/o/shizoai/
+      - OIDC_DISPLAY_NAME=${OIDC_DISPLAY_NAME:-Authentik}
+      - OIDC_ADMIN_GROUPS=${OIDC_ADMIN_GROUPS:-shizoai-admins,authentik-admins}
+      - OIDC_SCOPES=${OIDC_SCOPES:-openid email profile}
+      - OIDC_REDIRECT_URI=https://${DOMAIN_PREFIX:-dev-}shizoai.${BASE_DOMAIN:-o0rb.it}/api/auth/oidc/callback    
+      - SHIZOAI_ADMIN_USER=${SHIZOAI_ADMIN_USER:-admin}
+      - SHIZOAI_ADMIN_PASSWORD=${USER_0_PLAINPASS:-shizoai_admin_default_001}
+      - SHIZOAI_AUTH_DEV_MODE=${SHIZOAI_AUTH_DEV_MODE:-false}
+      - SHIZOAI_AUTH_SECRET=${SHIZOAI_AUTH_SECRET:-}
+      - METRICS_SCRAPE_TOKEN=${METRICS_SCRAPE_TOKEN_KEYGEN24:-}
+      - CREWS_DIR=/ShizoAI-Studio/crews
+      - SHIZOAI_DB_PASS_KEYGEN24=${SHIZOAI_DB_PASS_KEYGEN24}
+      - DB_URL=postgresql://shizoai:${SHIZOAI_DB_PASS_KEYGEN24:-}@${SHIZOAI_DB_HOST:-global-db}:5432/shizoai   # password from SHIZOAI_DB_PASS_KEYGEN24 above (compose-side resolved)
+      - SHIZOAI_GRAFANA_URL=${SHIZOAI_GRAFANA_URL:-http://grafana:3000}
+      - SHIZOAI_PROMETHEUS_URL=${SHIZOAI_PROMETHEUS_URL:-http://prometheus:9090}
+      - SHIZOAI_GRAFANA_DASHBOARD_SYNC=${SHIZOAI_GRAFANA_DASHBOARD_SYNC:-true}
+      - MCPHUB_BEARER_TOKEN=${MCPHUB_BEARER_TOKEN_KEYGEN24}
+      - SOVEREIGN_OIDC_PASS_KEYGEN24=${SOVEREIGN_OIDC_PASS_KEYGEN24}
+      - REDIS_URL=redis://:${SHIZOAI_REDIS_PASS_KEYGEN24}@${SHIZOAI_REDIS_HOST:-shizoai-redis}:${SHIZOAI_REDIS_PORT:-6379}/0
+      - REDIS_HOST=${SHIZOAI_REDIS_HOST:-shizoai-redis}
+      - REDIS_PORT=${SHIZOAI_REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${SHIZOAI_REDIS_PASS_KEYGEN24}
+      - REDIS_DB=0
+      - NEXT_TELEMETRY_DISABLED=1
+      - NEXT_TELEMETRY_DEPS_DISABLED=1
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health/live || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+
+  # =======================================================
+  # SHIZOAPI - FastMCP SSE
+  # =======================================================
+  shizoapi:
+    image: ${SHIZOAI_IMAGE:-o0rb/shizoai:v1.00}
+    command: ["python", "-m", "uvicorn", "mcp_server_api:get_mcp_app", "--host", "0.0.0.0", "--port", "8080", "--app-dir", "/ShizoAI-Studio/api", "--log-level", "info", "--proxy-headers", "--forwarded-allow-ips", "*"] 
+    container_name: ${PROJECT_TAG}-shizoapi${INSTANCE_SUFFIX}
+    hostname: ${PROJECT_TAG}-shizoapi${INSTANCE_SUFFIX}
+    restart: unless-stopped
+    stop_signal: SIGINT
+    init: true
+    labels:
+      - "o0rb.observability.logs=true"
+      - "o0rb.observability.stack=shizoai"
+      - "o0rb.grafana.logs.dashboard=true"
+      - "o0rb.prometheus.scrape=true"
+      - "o0rb.prometheus.path=/metrics"
+    networks:
+      shared_net:
+        aliases:
+          - shizoapi
+    # ports:
+    #  - "${PORT_SHIZOAI_API:-8080}:8080"        # FastAPI gateway — Caddy NO, but useful for curl checks
+    environment:
+      - OLLAMA_HOST=${OLLAMA_URL:-http://ollama:11434}
+      - OLLAMA_MODELS=${DEFAULT_OLLAMA_MODEL:-mistral-nemo:12b-instruct-2407-q5_K_M}
+      - UNSLOTH_HOST=${UNSLOTH_URL:-http://unsloth:8000}
+      - UNSLOTH_MODELS=${DEFAULT_UNSLOTH_MODEL:-prism-ml/Bonsai-8B-gguf:Q1_0}
+      - VLLM_HOST=${VLLM_URL:-http://vllm:8000}
+      - VLLM_MODELS=${DEFAULT_VLLM_MODEL:-facebook/opt-125m}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_AISTUDIO_API=${GOOGLE_AISTUDIO_API:-}
+      - GOOGLE_VERTEXAI_API=${GOOGLE_VERTEXAI_API:-}
+      - CLAUDE_CODEX_API=${CLAUDE_CODEX_API:-}
+      - CHATGPT_OPENAI_API=${CHATGPT_OPENAI_API:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN:-}
+      - OLLAMA_CLOUD_USER=${OLLAMA_CLOUD_USER:-}
+      - OLLAMA_CLOUD_TOKEN=${OLLAMA_CLOUD_TOKEN:-}
+      - KIMI_API_KEY=${KIMI_API_KEY:-}
+      - MINIMAX_API_KEY=${MINIMAX_API_KEY:-}
+      - OAUTH_CLIENT_ID=${SHIZOAI_OIDC_ID_KEYGEN32}
+      - OAUTH_CLIENT_SECRET=${SHIZOAI_OIDC_SECRET_KEYGEN32}
+      - OPENID_PROVIDER_URL=${OIDC_SERVER_URL}/application/o/shizoai/
+      - CREWS_DIR=/ShizoAI-Studio/crews
+      - SHIZOAI_DB_PASS_KEYGEN24=${SHIZOAI_DB_PASS_KEYGEN24}
+      - DB_URL=postgresql://shizoai:${SHIZOAI_DB_PASS_KEYGEN24:-}@${SHIZOAI_DB_HOST:-global-db}:5432/shizoai
+      - SHIZOAI_GRAFANA_URL=${SHIZOAI_GRAFANA_URL:-http://grafana:3000}
+      - SHIZOAI_PROMETHEUS_URL=${SHIZOAI_PROMETHEUS_URL:-http://prometheus:9090}
+      - SHIZOAI_GRAFANA_DASHBOARD_SYNC=${SHIZOAI_GRAFANA_DASHBOARD_SYNC:-true}
+      - MCPHUB_BEARER_TOKEN=${MCPHUB_BEARER_TOKEN_KEYGEN24}
+      - SOVEREIGN_OIDC_PASS_KEYGEN24=${SOVEREIGN_OIDC_PASS_KEYGEN24}
+    volumes:
+      - ${ASSETS_BASE}/agent/shizoai/assets/config.json:/ShizoAI-Studio/tmp/config.json:ro
+      - ${ASSETS_BASE}/agent/shizoai/assets/crews:/ShizoAI-Studio/crews:ro
+      - ${ASSETS_BASE}/agent/shizoai/assets/knowledge:/ShizoAI-Studio/assets/knowledge:ro
+      - ${SHARED_BASE}:/ShizoAI-Studio/shared_data:ro
+      - ${SHARED_BASE}/Workspace/ShizoAI-Studio/workspace:/ShizoAI-Studio/workspace:rw
+      - workspace_vol:/ShizoAI-Studio/workspace/user${INSTANCE_ID:-0}:rw
+
+
+# =======================================================
+# NETWORKS
+# =======================================================
+networks:
+  shared_net:
+    name: ${MESH_NETWORK_NAME:-standalone-mesh}
+    external: true
+
+# =======================================================
+# VOLUMES
+# =======================================================
 volumes:
-  db-data:
+  workspace_vol:
+    name: ${PROJECT_TAG:-standalone}_workspace_${INSTANCE_ID:-0}
+    external: true
